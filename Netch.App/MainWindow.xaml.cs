@@ -85,7 +85,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        if (ContentFrame.CurrentSourcePageType == PageTypes[tag] || item.IsChecked)
+        if (ContentFrame.CurrentSourcePageType == PageTypes[tag] || item.IsChecked == true)
             ContentFrame.Navigate(PageTypes[tag], parameter);
         else
         {
@@ -101,7 +101,7 @@ public sealed partial class MainWindow : Window
             if (item.Content is Panel panel && panel.Children.OfType<TextBlock>().FirstOrDefault() is { } text)
                 text.Text = Utils.i18N.Translate((string)item.Tag);
 
-        Navigate((string)NavItems().First(i => i.IsChecked).Tag, force: true);
+        Navigate((string)NavItems().First(i => i.IsChecked == true).Tag, force: true);
     }
 
     private void NavItem_Click(object sender, RoutedEventArgs e)
