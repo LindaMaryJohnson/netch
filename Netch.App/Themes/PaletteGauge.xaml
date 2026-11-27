@@ -46,27 +46,70 @@
             <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#CC1A1207" />
             <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="#661A1207" />
 
+            <!-- 控件实际读取的强调色键（不改这些，按钮/开关不会变色） -->
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FFEDB47C" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FFC4864A" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#FF4A3E30" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#801A1207" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00E0A063" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00E0A063" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00E0A063" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00E0A063" />
+
+            <SolidColorBrush x:Key="FocusVisualPrimaryBrush" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="FocusVisualSecondaryBrush" Color="#FFE0A063" />
+
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFEDB47C" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FFC4864A" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="#FF4A3E30" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#00E0A063" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF1A1207" />
+
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FFEDB47C" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#FFC4864A" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="RadioButtonInnerEllipseFill" Color="#FF1A1207" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="ProgressBarIndeterminateForeground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FFEDB47C" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#FFEDB47C" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#FFC4864A" />
+            <SolidColorBrush x:Key="InfoBadgeBackground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="InfoBadgeForeground" Color="#FF1A1207" />
+
+
             <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFF3F5F6" />
             <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FFA6AEB7" />
             <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF7E868F" />
             <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#FF585F67" />
-            <SolidColorBrush x:Key="TextFillColorInverseBrush" Color="#FF121519" />
+            <SolidColorBrush x:Key="TextFillColorInverseBrush" Color="#FF0E1116" />
 
-            <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FF121519" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FF181C21" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FF1F242A" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FF262C33" />
-            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF181C21" />
-            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF181C21" />
-            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF1F242A" />
-            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF2B3138" />
-            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF1F242A" />
-            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF262C33" />
-            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF2B3138" />
-            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF39414A" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FF0E1116" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FF151A21" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FF1B2129" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FF232A33" />
+            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF151A21" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF151A21" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF1B2129" />
+            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF2A323C" />
+            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF1B2129" />
+            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF232A33" />
+            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF2A323C" />
+            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF3A434F" />
             <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#14F3F5F6" />
             <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#0AF3F5F6" />
-            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF2B3138" />
+            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF2A323C" />
 
             <SolidColorBrush x:Key="SystemFillColorSuccessBrush" Color="#FF4BC98C" />
             <SolidColorBrush x:Key="SystemFillColorSuccessBackgroundBrush" Color="#264BC98C" />
@@ -83,22 +126,22 @@
             <SolidColorBrush x:Key="NetchModifiedFill" Color="#26F2726F" />
             <SolidColorBrush x:Key="NetchWarningFill" Color="#26F0C24F" />
             <SolidColorBrush x:Key="NetchWarningStroke" Color="#73F0C24F" />
-            <SolidColorBrush x:Key="NetchPageBackground" Color="#FF121519" />
-            <SolidColorBrush x:Key="NetchSurface" Color="#FF181C21" />
-            <SolidColorBrush x:Key="NetchSurfaceAlt" Color="#FF1F242A" />
-            <SolidColorBrush x:Key="NetchStroke" Color="#FF2B3138" />
-            <SolidColorBrush x:Key="NetchStrokeStrong" Color="#FF39414A" />
+            <SolidColorBrush x:Key="NetchPageBackground" Color="#FF0E1116" />
+            <SolidColorBrush x:Key="NetchSurface" Color="#FF151A21" />
+            <SolidColorBrush x:Key="NetchSurfaceAlt" Color="#FF1B2129" />
+            <SolidColorBrush x:Key="NetchStroke" Color="#FF2A323C" />
+            <SolidColorBrush x:Key="NetchStrokeStrong" Color="#FF3A434F" />
             <SolidColorBrush x:Key="NetchSelectedFill" Color="#22E0A063" />
             <SolidColorBrush x:Key="NetchOnSelectedText" Color="#FFEDB47C" />
 
             <!--  导航选中用「抬层 + 描边」，不占铜色：铜只给正在生效的东西  -->
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FF1F242A" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FF1B2129" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#14F3F5F6" />
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FF262C33" />
-            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF1F242A" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FF232A33" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF1B2129" />
             <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFF3F5F6" />
 
-            <SolidColorBrush x:Key="TrayMenuBackground" Color="#FF1F242A" />
+            <SolidColorBrush x:Key="TrayMenuBackground" Color="#FF1B2129" />
             <SolidColorBrush x:Key="TrayMenuForeground" Color="#FFF3F5F6" />
             <SolidColorBrush x:Key="TrayMenuSecondary" Color="#FFA6AEB7" />
             <SolidColorBrush x:Key="TrayMenuSelection" Color="#22E0A063" />
@@ -129,31 +172,74 @@
             <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF9A5B22" />
             <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FFA96F3B" />
             <SolidColorBrush x:Key="AccentTextFillColorDisabledBrush" Color="#FFB9A899" />
-            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFBF9F5" />
             <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#CCFFFFFF" />
             <SolidColorBrush x:Key="TextOnAccentFillColorDisabledBrush" Color="#66FFFFFF" />
+
+            <!-- 控件实际读取的强调色键（不改这些，按钮/开关不会变色） -->
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF7C491B" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF653A15" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#FFC9B6A6" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#80FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00000000" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00000000" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00000000" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00000000" />
+
+            <SolidColorBrush x:Key="FocusVisualPrimaryBrush" Color="#FF8A5220" />
+            <SolidColorBrush x:Key="FocusVisualSecondaryBrush" Color="#FF8A5220" />
+
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF7C491B" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FF653A15" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="#FFC9B6A6" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#00000000" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FFFFFFFF" />
+
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FF7C491B" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#FF653A15" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="RadioButtonInnerEllipseFill" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="ProgressBarIndeterminateForeground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FF8A5220" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver" Color="#FF7C491B" />
+            <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed" Color="#FF653A15" />
+            <SolidColorBrush x:Key="InfoBadgeBackground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="InfoBadgeForeground" Color="#FFFFFFFF" />
+
 
             <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FF191A18" />
             <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FF585A56" />
             <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF6E7069" />
             <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#FFA3A5A0" />
-            <SolidColorBrush x:Key="TextFillColorInverseBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TextFillColorInverseBrush" Color="#FFFBF9F5" />
 
-            <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FFF3F3F1" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FFEFEFEC" />
-            <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FFE7E7E3" />
-            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FFFAFAF8" />
-            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FFE2E2DF" />
-            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FFEFEFEC" />
-            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FFDCDCD8" />
-            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FFE7E7E3" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FFF1EDE7" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FFFBF9F5" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FFF5F1EA" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FFEAE5DC" />
+            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FFFBF9F5" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FFFBF9F5" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FFF7F3EC" />
+            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FFDED7CB" />
+            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FFFBF9F5" />
+            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FFF5F1EA" />
+            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FFD8D1C5" />
+            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FFEAE5DC" />
             <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#0F191A18" />
             <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#08191A18" />
-            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FFE2E2DF" />
+            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FFDED7CB" />
 
             <SolidColorBrush x:Key="SystemFillColorSuccessBrush" Color="#FF12734B" />
             <SolidColorBrush x:Key="SystemFillColorSuccessBackgroundBrush" Color="#2612734B" />
@@ -170,21 +256,21 @@
             <SolidColorBrush x:Key="NetchModifiedFill" Color="#26B3261E" />
             <SolidColorBrush x:Key="NetchWarningFill" Color="#268A5B00" />
             <SolidColorBrush x:Key="NetchWarningStroke" Color="#738A5B00" />
-            <SolidColorBrush x:Key="NetchPageBackground" Color="#FFF3F3F1" />
-            <SolidColorBrush x:Key="NetchSurface" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="NetchSurfaceAlt" Color="#FFFAFAF8" />
-            <SolidColorBrush x:Key="NetchStroke" Color="#FFE2E2DF" />
-            <SolidColorBrush x:Key="NetchStrokeStrong" Color="#FFCFCFCA" />
+            <SolidColorBrush x:Key="NetchPageBackground" Color="#FFF1EDE7" />
+            <SolidColorBrush x:Key="NetchSurface" Color="#FFFBF9F5" />
+            <SolidColorBrush x:Key="NetchSurfaceAlt" Color="#FFF7F3EC" />
+            <SolidColorBrush x:Key="NetchStroke" Color="#FFDED7CB" />
+            <SolidColorBrush x:Key="NetchStrokeStrong" Color="#FFC9C0B2" />
             <SolidColorBrush x:Key="NetchSelectedFill" Color="#1A9A5B22" />
             <SolidColorBrush x:Key="NetchOnSelectedText" Color="#FF8A5220" />
 
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FFEFEFEC" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FFF5F1EA" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#0F191A18" />
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FFE7E7E3" />
-            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFEFEFEC" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FFEAE5DC" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFF5F1EA" />
             <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FF191A18" />
 
-            <SolidColorBrush x:Key="TrayMenuBackground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TrayMenuBackground" Color="#FFFBF9F5" />
             <SolidColorBrush x:Key="TrayMenuForeground" Color="#FF191A18" />
             <SolidColorBrush x:Key="TrayMenuSecondary" Color="#FF585A56" />
             <SolidColorBrush x:Key="TrayMenuSelection" Color="#1A9A5B22" />
