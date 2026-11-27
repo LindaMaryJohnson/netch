@@ -135,11 +135,11 @@
             <SolidColorBrush x:Key="NetchOnSelectedText" Color="#FFEDB47C" />
 
             <!--  导航选中用「抬层 + 描边」，不占铜色：铜只给正在生效的东西  -->
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FF1B2129" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#33E0A063" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#14F3F5F6" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FF232A33" />
-            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF1B2129" />
-            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFF3F5F6" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFE0A063" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFEDB47C" />
 
             <SolidColorBrush x:Key="TrayMenuBackground" Color="#FF1B2129" />
             <SolidColorBrush x:Key="TrayMenuForeground" Color="#FFF3F5F6" />
@@ -264,11 +264,11 @@
             <SolidColorBrush x:Key="NetchSelectedFill" Color="#1A9A5B22" />
             <SolidColorBrush x:Key="NetchOnSelectedText" Color="#FF8A5220" />
 
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FFF5F1EA" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#268A5220" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#0F191A18" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FFEAE5DC" />
-            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFF5F1EA" />
-            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FF191A18" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF9A5B22" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FF8A5220" />
 
             <SolidColorBrush x:Key="TrayMenuBackground" Color="#FFFBF9F5" />
             <SolidColorBrush x:Key="TrayMenuForeground" Color="#FF191A18" />

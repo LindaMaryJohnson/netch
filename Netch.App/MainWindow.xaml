@@ -29,6 +29,20 @@
                 VerticalAlignment="Center"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 Text="Netch" />
+            <Border
+                Padding="5,1"
+                VerticalAlignment="Center"
+                Background="{ThemeResource NetchUpdateFill}"
+                BorderBrush="{ThemeResource NetchInfoStroke}"
+                BorderThickness="1"
+                CornerRadius="4">
+                <TextBlock
+                    FontSize="9.5"
+                    FontWeight="SemiBold"
+                    CharacterSpacing="90"
+                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                    Text="GAUGE" />
+            </Border>
         </StackPanel>
 
         <NavigationView
