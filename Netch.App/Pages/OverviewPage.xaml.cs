@@ -17,18 +17,18 @@ namespace Netch.App.Pages;
 /// <summary>实时连接表的一行。</summary>
 public sealed class ConnRow
 {
-    public string Process { get; init; } = string.Empty;
-    public string Target { get; init; } = string.Empty;
-    public string Speed { get; init; } = string.Empty;
-    public string Action { get; init; } = string.Empty;
+    public string Process { get; set; } = string.Empty;
+    public string Target { get; set; } = string.Empty;
+    public string Speed { get; set; } = string.Empty;
+    public string Action { get; set; } = string.Empty;
 }
 
 /// <summary>右侧「全部场景」列表的一行。</summary>
 public sealed class SceneRow
 {
-    public string Name { get; init; } = string.Empty;
-    public string Glyph { get; init; } = "\uF0E2";
-    public string Note { get; init; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Glyph { get; set; } = "\uF0E2";
+    public string Note { get; set; } = string.Empty;
 }
 
 /// <summary>
