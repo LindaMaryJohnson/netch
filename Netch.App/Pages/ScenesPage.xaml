@@ -255,100 +255,117 @@
                     Severity="Warning" />
             </StackPanel>
 
-            <Grid
+            <Border
                 Grid.Row="1"
-                MinHeight="136"
                 Padding="20,18"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
-                ColumnSpacing="20"
                 CornerRadius="14">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                <Grid ColumnSpacing="22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="196" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <Button
-                    Width="58"
-                    Height="58"
-                    Padding="0"
-                    AutomationProperties.Name="{x:Bind PowerLabel(Session.State), Mode=OneWay}"
-                    Click="PowerButton_Click"
-                    CornerRadius="29"
-                    IsEnabled="{x:Bind CanUsePower(Session.IsBusy, HasScenes), Mode=OneWay}"
-                    Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
-                    ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
-                    <FontIcon FontSize="22" Glyph="&#xE7E8;" />
-                </Button>
-
-                <StackPanel
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    Spacing="2">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Ellipse
-                            Width="8"
-                            Height="8"
-                            Fill="{ThemeResource SystemFillColorSuccessBrush}"
-                            Visibility="{x:Bind Session.IsRunning, Mode=OneWay}" />
+                    <!--  链路：哪个节点、跑在什么模式、跑了多久  -->
+                    <StackPanel VerticalAlignment="Center" Spacing="5">
                         <TextBlock
-                            FontSize="17"
+                            CharacterSpacing="120"
+                            FontSize="10"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            Text="当前链路" />
+                        <TextBlock
+                            FontSize="19"
                             Style="{StaticResource BodyStrongTextBlockStyle}"
                             Text="{x:Bind Headline(Session.State, Session.ActiveScene), Mode=OneWay}"
                             TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind Subline(Session.State, Session.ActiveScene, Session.Elapsed, Session.Progress), Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
                     </StackPanel>
-                    <TextBlock
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="{x:Bind Subline(Session.State, Session.ActiveScene, Session.Elapsed, Session.Progress), Mode=OneWay}"
-                        TextTrimming="CharacterEllipsis" />
-                </StackPanel>
 
-                <StackPanel
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal"
-                    Spacing="10"
-                    Visibility="{x:Bind Session.IsRunning, Mode=OneWay}">
-                    <Polyline
-                        x:Name="Sparkline"
-                        Width="200"
-                        Height="52"
+                    <!--  延迟是主读数，曲线在它下面  -->
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <Button
+                                Padding="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="Latency_Click"
+                                ToolTipService.ToolTip="{h:Tr Text='Test again'}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource HeroStatValueStyle}" Text="{x:Bind LatencyText(Session.Latency, Session.LatencyTesting), Mode=OneWay}" />
+                                    <TextBlock Style="{StaticResource StatLabelStyle}" HorizontalAlignment="Left" Text="{h:Tr Text=Latency}" />
+                                </StackPanel>
+                            </Button>
+                            <Button
+                                Padding="0"
+                                VerticalAlignment="Bottom"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="Nat_Click"
+                                ToolTipService.ToolTip="{x:Bind NatTip(Session.NatResult), Mode=OneWay}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource StatValueStyle}" HorizontalAlignment="Left" Text="{x:Bind NatText(Session.NatResult, Session.NatTesting), Mode=OneWay}" />
+                                    <TextBlock Style="{StaticResource StatLabelStyle}" HorizontalAlignment="Left" Text="NAT" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Polyline
+                            x:Name="Sparkline"
+                            Width="360"
+                            Height="54"
+                            Margin="0,6,0,0"
+                            VerticalAlignment="Bottom"
+                            Stroke="{ThemeResource AccentFillColorDefaultBrush}"
+                            StrokeLineJoin="Round"
+                            StrokeThickness="1.5" />
+                    </StackPanel>
+
+                    <!--  主操作：跑起来是铜色实心，没跑是描边  -->
+                    <StackPanel
+                        Grid.Column="2"
                         VerticalAlignment="Center"
-                        Stroke="{ThemeResource AccentFillColorDefaultBrush}"
-                        StrokeLineJoin="Round"
-                        StrokeThickness="1.5" />
-                    <Button
-                        Click="Latency_Click"
-                        AutomationProperties.Name="{h:Tr Text='Retest latency'}"
-                        Style="{StaticResource StatButtonStyle}"
-                        ToolTipService.ToolTip="{h:Tr Text='Test again'}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource HeroStatValueStyle}" Text="{x:Bind LatencyText(Session.Latency, Session.LatencyTesting), Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource StatLabelStyle}" Text="{h:Tr Text=Latency}" />
-                        </StackPanel>
-                    </Button>
-                    <Button
-                        Click="Nat_Click"
-                        AutomationProperties.Name="{h:Tr Text='Retest NAT'}"
-                        Style="{StaticResource StatButtonStyle}"
-                        ToolTipService.ToolTip="{x:Bind NatTip(Session.NatResult), Mode=OneWay}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind NatText(Session.NatResult, Session.NatTesting), Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource StatLabelStyle}" Text="NAT" />
-                        </StackPanel>
-                    </Button>
-                    <StackPanel Padding="6,2" Visibility="{x:Bind Session.TrafficAvailable, Mode=OneWay}">
-                        <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind h:Format.Rate(Session.BytesPerSecond), Mode=OneWay}" />
-                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="4">
-                            <FontIcon FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE896;" />
-                            <TextBlock Style="{StaticResource StatLabelStyle}" Text="{x:Bind TotalText(Session.TotalBytes), Mode=OneWay}" />
+                        Spacing="9">
+                        <Button
+                            MinWidth="148"
+                            Height="46"
+                            Padding="18,0"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="{x:Bind PowerLabel(Session.State), Mode=OneWay}"
+                            Click="PowerButton_Click"
+                            IsEnabled="{x:Bind CanUsePower(Session.IsBusy, HasScenes), Mode=OneWay}"
+                            Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="9">
+                                <FontIcon FontSize="15" Glyph="&#xE7E8;" />
+                                <TextBlock
+                                    FontSize="13.5"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind PowerLabel(Session.State), Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Spacing="2"
+                            Visibility="{x:Bind Session.IsRunning, Mode=OneWay}">
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource StatValueStyle}"
+                                Text="{x:Bind h:Format.Rate(Session.BytesPerSecond), Mode=OneWay}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource StatLabelStyle}"
+                                Text="{x:Bind TotalText(Session.TotalBytes), Mode=OneWay}" />
                         </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </Grid>
+                </Grid>
+            </Border>
 
             <Grid Grid.Row="2" Margin="0,12,0,0">
                 <TextBlock

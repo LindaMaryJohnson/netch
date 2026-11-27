@@ -60,9 +60,13 @@ public sealed partial class MainWindow : Window
         RootGrid.ActualThemeChanged += (_, _) => UpdateCaptionButtons();
         AppWindow.Closing += AppWindow_Closing;
 
-        NavView.SelectedItem = NavView.MenuItems.OfType<NavigationViewItem>().First();
+        var first = NavItems().First();
+        first.IsChecked = true;
+        ContentFrame.Navigate(PageTypes[(string)first.Tag]);
         Services.Downloads.Changed += UpdateDownloadBadge;
     }
+
+    private IEnumerable<RadioButton> NavItems() => NavPanel.Children.OfType<RadioButton>();
 
     private void UpdateDownloadBadge()
     {
@@ -74,30 +78,47 @@ public sealed partial class MainWindow : Window
     /// <summary>Selects the navigation item with this tag, e.g. "Nodes".</summary>
     public void Navigate(string tag, object? parameter = null, bool force = false)
     {
-        var item = NavView.MenuItems.Concat(NavView.FooterMenuItems)
-            .OfType<NavigationViewItem>()
-            .First(item => (string)item.Tag == tag);
+        var item = NavItems().First(i => (string)i.Tag == tag);
         if (parameter == null && !force)
         {
-            NavView.SelectedItem = item;
+            item.IsChecked = true;
             return;
         }
 
-        if (ContentFrame.CurrentSourcePageType == PageTypes[tag] || NavView.SelectedItem == item)
+        if (ContentFrame.CurrentSourcePageType == PageTypes[tag] || item.IsChecked)
             ContentFrame.Navigate(PageTypes[tag], parameter);
         else
         {
             _navigationParameter = parameter;
-            NavView.SelectedItem = item;
+            item.IsChecked = true;
         }
     }
 
     public void ReloadLanguage()
     {
         Services.Tray.Current.ReloadLanguage();
-        foreach (var item in NavView.MenuItems.Concat(NavView.FooterMenuItems).OfType<NavigationViewItem>())
-            item.Content = Utils.i18N.Translate((string)item.Tag);
-        Navigate((string)((NavigationViewItem)NavView.SelectedItem).Tag, force: true);
+        foreach (var item in NavItems())
+            if (item.Content is Panel panel && panel.Children.OfType<TextBlock>().FirstOrDefault() is { } text)
+                text.Text = Utils.i18N.Translate((string)item.Tag);
+
+        Navigate((string)NavItems().First(i => i.IsChecked).Tag, force: true);
+    }
+
+    private void NavItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: string tag } || !PageTypes.TryGetValue(tag, out var pageType))
+            return;
+
+        if (tag == "Modes" && ContentFrame.Content is ModesPage modes)
+            modes.ReturnToList();
+
+        if (ContentFrame.CurrentSourcePageType == pageType)
+            return;
+
+        var parameter = _navigationParameter;
+        _navigationParameter = null;
+        ContentFrame.Navigate(pageType, parameter);
+        ContentFrame.BackStack.Clear();
     }
 
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
@@ -165,22 +186,5 @@ public sealed partial class MainWindow : Window
         titleBar.ButtonInactiveForegroundColor = dark ? Color.FromArgb(0x5D, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x5C, 0, 0, 0);
         titleBar.ButtonHoverBackgroundColor = dark ? Color.FromArgb(0x0F, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x09, 0, 0, 0);
         titleBar.ButtonPressedBackgroundColor = dark ? Color.FromArgb(0x0A, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x06, 0, 0, 0);
-    }
-
-    private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
-    {
-        if (args.InvokedItemContainer?.Tag is "Modes" && ContentFrame.Content is ModesPage modes)
-            modes.ReturnToList();
-    }
-
-    private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
-    {
-        if (args.SelectedItemContainer?.Tag is string tag && PageTypes.TryGetValue(tag, out var pageType) && ContentFrame.CurrentSourcePageType != pageType)
-        {
-            var parameter = _navigationParameter;
-            _navigationParameter = null;
-            ContentFrame.Navigate(pageType, parameter, args.RecommendedNavigationTransitionInfo);
-            ContentFrame.BackStack.Clear();
-        }
     }
 }
