@@ -16,7 +16,7 @@
         <!-- 延迟是这块面板的主读数：等宽 + 大字号，色相留给数值本身 -->
         <Style x:Key="HeroStatValueStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
-            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontSize" Value="34" />
             <Setter Property="CharacterSpacing" Value="-20" />
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
@@ -67,12 +67,12 @@
                 </ItemContainer.ContextFlyout>
 
                 <Grid
-                    MinHeight="120"
-                    Padding="14,12"
+                    MinHeight="128"
+                    Padding="16,14"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
-                    CornerRadius="12"
+                    CornerRadius="18"
                     RowSpacing="4">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -257,11 +257,11 @@
 
             <Border
                 Grid.Row="1"
-                Padding="20,18"
+                Padding="22,20"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
-                CornerRadius="14">
+                CornerRadius="18">
                 <Grid ColumnSpacing="22">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="196" />

@@ -9,7 +9,7 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid x:Name="RootGrid">
+    <Grid x:Name="RootGrid" Background="{ThemeResource NetchPageBackground}">
         <Grid.Resources>
             <!--  侧栏分组标签：小字号 + 字距，像面板丝印  -->
             <Style x:Key="GaugeNavGroup" TargetType="TextBlock">
@@ -69,9 +69,9 @@
                                     <VisualStateGroup x:Name="CheckStates">
                                         <VisualState x:Name="Checked">
                                             <VisualState.Setters>
-                                                <Setter Target="Fill.Background" Value="{ThemeResource NetchUpdateFill}" />
+                                                <Setter Target="Fill.Background" Value="{ThemeResource NetchSelectedFill}" />
                                                 <Setter Target="Bar.Opacity" Value="1" />
-                                                <Setter Target="Presenter.Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                                <Setter Target="Presenter.Foreground" Value="{ThemeResource NetchOnSelectedText}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Unchecked" />
@@ -126,10 +126,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border
-                Background="{ThemeResource NetchSurface}"
-                BorderBrush="{ThemeResource NetchStroke}"
-                BorderThickness="0,0,1,0">
+            <Border Background="Transparent" BorderThickness="0">
                 <StackPanel
                     x:Name="NavPanel"
                     Padding="8,10,8,10"
