@@ -133,35 +133,35 @@
                     Spacing="1">
                     <TextBlock Style="{StaticResource GaugeNavGroup}" Text="加速" />
 
-                    <RadioButton Tag="Overview" Click="NavItem_Click">
+                    <RadioButton Tag="Overview" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE80F;" />
                             <TextBlock Text="概览" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Scenes" Click="NavItem_Click">
+                    <RadioButton Tag="Scenes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xF0E2;" />
                             <TextBlock Text="{h:Tr Text=Scenes}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Nodes" Click="NavItem_Click">
+                    <RadioButton Tag="Nodes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE968;" />
                             <TextBlock Text="{h:Tr Text=Nodes}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Modes" Click="NavItem_Click">
+                    <RadioButton Tag="Modes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE81E;" />
                             <TextBlock Text="{h:Tr Text=Modes}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Connections" Click="NavItem_Click">
+                    <RadioButton Tag="Connections" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE839;" />
                             <TextBlock Text="{h:Tr Text=Connections}" />
@@ -171,7 +171,7 @@
                     <Border Height="1" Margin="12,8" Background="{ThemeResource NetchStroke}" />
                     <TextBlock Style="{StaticResource GaugeNavGroup}" Text="资源" />
 
-                    <RadioButton Tag="Downloads" Click="NavItem_Click">
+                    <RadioButton Tag="Downloads" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE896;" />
                             <TextBlock Text="{h:Tr Text=Downloads}" />
@@ -179,7 +179,7 @@
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Logs" Click="NavItem_Click">
+                    <RadioButton Tag="Logs" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE8FD;" />
                             <TextBlock Text="{h:Tr Text=Logs}" />
@@ -188,14 +188,14 @@
 
                     <Border Height="20" />
 
-                    <RadioButton Tag="About" Click="NavItem_Click">
+                    <RadioButton Tag="About" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE946;" />
                             <TextBlock Text="{h:Tr Text=About}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Settings" Click="NavItem_Click">
+                    <RadioButton Tag="Settings" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xE713;" />
                             <TextBlock Text="{h:Tr Text=Settings}" />
