@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Netch.App.Helpers;
+using Netch.App.Services;
 using Netch.Enums;
 using Netch.Models;
 using Netch.Services;
