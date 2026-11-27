@@ -133,6 +133,13 @@
                     Spacing="1">
                     <TextBlock Style="{StaticResource GaugeNavGroup}" Text="加速" />
 
+                    <RadioButton Tag="Overview" Click="NavItem_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon FontSize="15" Glyph="&#xE80F;" />
+                            <TextBlock Text="概览" />
+                        </StackPanel>
+                    </RadioButton>
+
                     <RadioButton Tag="Scenes" Click="NavItem_Click">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <FontIcon FontSize="15" Glyph="&#xF0E2;" />

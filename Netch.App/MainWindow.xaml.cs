@@ -21,6 +21,7 @@ public sealed partial class MainWindow : Window
 
     private static readonly Dictionary<string, Type> PageTypes = new()
     {
+        ["Overview"] = typeof(OverviewPage),
         ["Scenes"] = typeof(ScenesPage),
         ["Nodes"] = typeof(NodesPage),
         ["Modes"] = typeof(ModesPage),
