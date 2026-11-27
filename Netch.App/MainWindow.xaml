@@ -39,32 +39,35 @@
             IsBackButtonVisible="Collapsed"
             IsPaneToggleButtonVisible="False"
             IsSettingsVisible="False"
-            OpenPaneLength="132"
-            PaneDisplayMode="Auto"
+            OpenPaneLength="148"
+            PaneDisplayMode="Left"
             ItemInvoked="NavView_ItemInvoked"
             SelectionChanged="NavView_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Scenes}" Tag="Scenes">
+                <NavigationViewItemHeader Content="加速" />
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Scenes}" Tag="Scenes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF0E2;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Nodes}" Tag="Nodes">
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Nodes}" Tag="Nodes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE968;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Modes}" Tag="Modes">
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Modes}" Tag="Modes">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE81E;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Connections}" Tag="Connections">
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Connections}" Tag="Connections">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE839;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Downloads}" Tag="Downloads">
+                <NavigationViewItemSeparator Margin="3,6" />
+                <NavigationViewItemHeader Content="资源" />
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Downloads}" Tag="Downloads">
                     <NavigationViewItem.InfoBadge>
                         <InfoBadge x:Name="DownloadBadge" Visibility="Collapsed" />
                     </NavigationViewItem.InfoBadge>
@@ -72,19 +75,19 @@
                         <FontIcon Glyph="&#xE896;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=Logs}" Tag="Logs">
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=Logs}" Tag="Logs">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE8FD;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Height="41.3" Margin="3,0" Content="{h:Tr Text=About}" Tag="About">
+                <NavigationViewItem Height="38" Margin="3,0" Content="{h:Tr Text=About}" Tag="About">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Height="41.3" Margin="3,0,3,4" Content="{h:Tr Text=Settings}" Tag="Settings">
+                <NavigationViewItem Height="38" Margin="3,0,3,4" Content="{h:Tr Text=Settings}" Tag="Settings">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>

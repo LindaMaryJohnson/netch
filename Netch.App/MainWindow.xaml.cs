@@ -60,7 +60,7 @@ public sealed partial class MainWindow : Window
         RootGrid.ActualThemeChanged += (_, _) => UpdateCaptionButtons();
         AppWindow.Closing += AppWindow_Closing;
 
-        NavView.SelectedItem = NavView.MenuItems[0];
+        NavView.SelectedItem = NavView.MenuItems.OfType<NavigationViewItem>().First();
         Services.Downloads.Changed += UpdateDownloadBadge;
     }
 

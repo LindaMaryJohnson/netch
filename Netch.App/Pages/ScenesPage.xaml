@@ -10,7 +10,14 @@
 
     <Page.Resources>
         <Style x:Key="StatValueStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <!-- 延迟是这块面板的主读数：等宽 + 大字号，色相留给数值本身 -->
+        <Style x:Key="HeroStatValueStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="CharacterSpacing" Value="-20" />
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
         <Style x:Key="StatLabelStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
@@ -27,7 +34,7 @@
             <ItemContainer
                 AutomationProperties.HelpText="{x:Bind Summary, Mode=OneWay}"
                 AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
-                CornerRadius="8">
+                CornerRadius="12">
                 <ItemContainer.ContextFlyout>
                     <MenuFlyout>
                         <MenuFlyoutItem Click="Edit_Click" Tag="{x:Bind}" Text="{h:Tr Text=Edit}">
@@ -60,12 +67,12 @@
                 </ItemContainer.ContextFlyout>
 
                 <Grid
-                    MinHeight="126"
-                    Padding="12,10"
+                    MinHeight="120"
+                    Padding="14,12"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
-                    CornerRadius="8"
+                    CornerRadius="12"
                     RowSpacing="4">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -211,8 +218,8 @@
                         Grid.RowSpan="4"
                         Margin="-12,-10"
                         BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
-                        BorderThickness="2"
-                        CornerRadius="8"
+                        BorderThickness="1.5"
+                        CornerRadius="12"
                         IsHitTestVisible="False"
                         Visibility="{x:Bind IsActive, Mode=OneWay}" />
                 </Grid>
@@ -250,12 +257,13 @@
 
             <Grid
                 Grid.Row="1"
-                Padding="16,14"
+                MinHeight="136"
+                Padding="20,18"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
-                ColumnSpacing="16"
-                CornerRadius="8">
+                ColumnSpacing="20"
+                CornerRadius="14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -263,12 +271,12 @@
                 </Grid.ColumnDefinitions>
 
                 <Button
-                    Width="66"
-                    Height="66"
+                    Width="58"
+                    Height="58"
                     Padding="0"
                     AutomationProperties.Name="{x:Bind PowerLabel(Session.State), Mode=OneWay}"
                     Click="PowerButton_Click"
-                    CornerRadius="33"
+                    CornerRadius="29"
                     IsEnabled="{x:Bind CanUsePower(Session.IsBusy, HasScenes), Mode=OneWay}"
                     Style="{x:Bind PowerButtonStyle(Session.State), Mode=OneWay}"
                     ToolTipService.ToolTip="{x:Bind PowerLabel(Session.State), Mode=OneWay}">
@@ -286,7 +294,7 @@
                             Fill="{ThemeResource SystemFillColorSuccessBrush}"
                             Visibility="{x:Bind Session.IsRunning, Mode=OneWay}" />
                         <TextBlock
-                            FontSize="15"
+                            FontSize="17"
                             Style="{StaticResource BodyStrongTextBlockStyle}"
                             Text="{x:Bind Headline(Session.State, Session.ActiveScene), Mode=OneWay}"
                             TextTrimming="CharacterEllipsis" />
@@ -306,19 +314,19 @@
                     Visibility="{x:Bind Session.IsRunning, Mode=OneWay}">
                     <Polyline
                         x:Name="Sparkline"
-                        Width="94"
-                        Height="42"
+                        Width="200"
+                        Height="52"
                         VerticalAlignment="Center"
                         Stroke="{ThemeResource AccentFillColorDefaultBrush}"
                         StrokeLineJoin="Round"
-                        StrokeThickness="2" />
+                        StrokeThickness="1.5" />
                     <Button
                         Click="Latency_Click"
                         AutomationProperties.Name="{h:Tr Text='Retest latency'}"
                         Style="{StaticResource StatButtonStyle}"
                         ToolTipService.ToolTip="{h:Tr Text='Test again'}">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind LatencyText(Session.Latency, Session.LatencyTesting), Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource HeroStatValueStyle}" Text="{x:Bind LatencyText(Session.Latency, Session.LatencyTesting), Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StatLabelStyle}" Text="{h:Tr Text=Latency}" />
                         </StackPanel>
                     </Button>
