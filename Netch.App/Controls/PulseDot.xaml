@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Netch.App.Controls.PulseDot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  「正在加速」呼吸点：2.4s 一周期，halo 扩散 + 淡出，核心点常亮
+          DotBrush 可被父级覆盖（选中卡片上用 on-selected 色，普通卡片上用强调色）  -->
+    <Grid
+        x:Name="Root"
+        Width="12"
+        Height="12"
+        VerticalAlignment="Center">
+        <Ellipse
+            x:Name="Halo"
+            Fill="{x:Bind DotBrush, Mode=OneWay}"
+            Opacity="0.30"
+            RenderTransformOrigin="0.5,0.5">
+            <Ellipse.RenderTransform>
+                <CompositeTransform x:Name="HaloScale" />
+            </Ellipse.RenderTransform>
+        </Ellipse>
+        <Ellipse
+            Width="6"
+            Height="6"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Fill="{x:Bind DotBrush, Mode=OneWay}" />
+    </Grid>
+</UserControl>

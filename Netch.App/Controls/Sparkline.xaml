@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Netch.App.Controls.Sparkline"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        最近 60 个采样点的 RTT 走势。
+        用法：session 每分钟把它推进来一个数——
+            Session.Current.PropertyChanged += ...; strip.Push(Session.Current.Delay);
+        线的颜色永远是墨色，只有末端那颗点按质量染色：
+        「色相只属于数据」这条规则，在这里也成立。
+    -->
+    <Grid x:Name="Root" Height="30">
+        <Border
+            Height="1"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource NetchStroke}" />
+        <Canvas x:Name="Plot" />
+    </Grid>
+</UserControl>

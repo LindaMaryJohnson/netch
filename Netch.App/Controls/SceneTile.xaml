@@ -2,45 +2,64 @@
 <UserControl
     x:Class="Netch.App.Controls.SceneTile"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Netch.App.Controls">
+
+    <!--
+        场景卡片（FlClash / M3 语义）
+          · 没有描边：BorderThickness=0，层级由 surfaceContainer 音阶与圆角 12 承担；
+          · 选中态只抬一层底色 + 1px 规矩线（NetchSelectedFill + NetchStrokeStrong），
+            文字变 NetchOnSelectedText——「点亮」的地位留给加速键本身，卡片不许抢；
+          · 该令牌在 Pulse / Base 皮肤下分别映射为实心强调色 / 系统强调色，所以换肤不会串色。
+    -->
 
     <Grid
         x:Name="Root"
-        Height="54"
-        Padding="9,8"
-        Background="{ThemeResource ControlFillColorDefaultBrush}"
-        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
-        BorderThickness="1"
-        CornerRadius="6">
+        Height="60"
+        Padding="12,8"
+        Background="{ThemeResource NetchSurface}"
+        BorderThickness="0"
+        CornerRadius="12">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup>
-                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Target="Root.BorderThickness" Value="0" />
+                        <Setter Target="Detail.Opacity" Value="1" />
+                    </VisualState.Setters>
+                </VisualState>
                 <VisualState x:Name="Active">
                     <VisualState.Setters>
-                        <Setter Target="Root.Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
-                        <Setter Target="Root.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
-                        <Setter Target="TileIcon.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
-                        <Setter Target="Title.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
-                        <Setter Target="Detail.Foreground" Value="{ThemeResource TextOnAccentFillColorSecondaryBrush}" />
+                        <Setter Target="Root.Background" Value="{ThemeResource NetchSelectedFill}" />
+                        <Setter Target="Root.BorderBrush" Value="{ThemeResource NetchStrokeStrong}" />
+                        <Setter Target="Root.BorderThickness" Value="1" />
+                        <Setter Target="Title.Foreground" Value="{ThemeResource NetchOnSelectedText}" />
+                        <Setter Target="Detail.Foreground" Value="{ThemeResource NetchOnSelectedText}" />
+                        <Setter Target="Detail.Opacity" Value="0.78" />
+                        <Setter Target="Pulse.Visibility" Value="Visible" />
+                        <Setter Target="Pulse.DotBrush" Value="{ThemeResource NetchOnSelectedText}" />
                     </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Unavailable">
                     <VisualState.Setters>
                         <Setter Target="Detail.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                        <Setter Target="Root.Opacity" Value="0.72" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
 
-        <StackPanel Spacing="2">
-            <Grid ColumnSpacing="6">
+        <StackPanel Spacing="3">
+            <Grid ColumnSpacing="7">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <FontIcon
                     x:Name="TileIcon"
                     FontSize="13"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     VerticalAlignment="Center"
                     Visibility="Collapsed" />
                 <TextBlock
@@ -50,11 +69,17 @@
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     TextWrapping="NoWrap"
                     TextTrimming="CharacterEllipsis" />
+                <controls:PulseDot
+                    x:Name="Pulse"
+                    Grid.Column="2"
+                    Margin="0,0,1,0"
+                    Visibility="Collapsed" />
             </Grid>
             <TextBlock
                 x:Name="Detail"
+                FontFamily="Cascadia Mono, Consolas"
+                FontSize="11.5"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                FontSize="12"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 TextWrapping="NoWrap"
                 TextTrimming="CharacterEllipsis" />
