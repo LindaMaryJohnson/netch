@@ -37,6 +37,9 @@ public static class SubscriptionUtil
             {
                 server.Group = groupName;
                 server.IsSub = true;
+                // 订阅节点统一显式关闭旧 V2Ray Mux：Mihomo / sing-box 都不支持它，
+                // 而 MuxEnabled 为 null 时会跟随全局开关，导致整批节点启动失败。
+                server.MuxEnabled = false;
             }
 
             InheritIds(Global.Settings.Server.Where(server => server.IsSub && NodeGroupHelper.GroupEquals(server.Group, groupName)).ToList(), servers);
