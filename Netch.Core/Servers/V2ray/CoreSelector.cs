@@ -40,6 +40,11 @@ public static class CoreSelector
         if (UsesXhttp(server))
             return (CanUseMihomoXhttp(server) ? CoreKind.Mihomo : CoreKind.Xray, null);
 
+        // REALITY 的完整参数集 Mihomo 无法等价迁移（会抛 "无法等价迁移此 REALITY 配置"），
+        // 而 Xray 是 REALITY 的原生实现，所以带 REALITY 的节点一律交给 Xray。
+        if (UsesReality(server))
+            return (CoreKind.Xray, null);
+
         return (UsesSingbox(server) ? CoreKind.Singbox : CoreKind.Mihomo, null);
     }
 
@@ -87,6 +92,10 @@ public static class CoreSelector
             server.ProtoExtra.VlessEncryption is null or "" or "none" &&
             !(server.MuxEnabled ?? Global.Settings.V2RayConfig.CoreBasicItem.MuxEnabled);
     }
+
+    /// <summary>节点是否使用 REALITY 传输安全（Xray 原生能力）。</summary>
+    private static bool UsesReality(Server server) =>
+        string.Equals(server.StreamSecurity?.Trim(), "reality", StringComparison.OrdinalIgnoreCase);
 
     public static bool UsesXhttp(Server server)
     {
