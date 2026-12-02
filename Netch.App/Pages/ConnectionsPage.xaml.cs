@@ -366,13 +366,11 @@ public sealed partial class ConnectionsPage : Page
         ToolTipService.SetToolTip(_writeLogToggle, writeLogTip);
         ToolTipService.SetToolTip(writeLogLabel, writeLogTip);
 
-        var headerMain = Row(Text(T("Connections", "连接"), 24, strong: true), _tabConnections, _tabLogs);
-        headerMain.Spacing = 8;
         var headerRight = Row(
             Row(unmatchedLabel, _trackUnmatchedToggle),
             Row(writeLogLabel, _writeLogToggle));
         headerRight.Spacing = 12;
-        var topBar = Split(headerMain, headerRight, 12);
+        var topBar = Header(T("Connections", "连接"), _tabConnections, _tabLogs, headerRight);
 
         _feedbackBar = new InfoBar { IsOpen = false, IsClosable = true };
 

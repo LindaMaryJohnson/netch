@@ -34,7 +34,7 @@
             <ItemContainer
                 AutomationProperties.HelpText="{x:Bind Summary, Mode=OneWay}"
                 AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
-                CornerRadius="12">
+                CornerRadius="8">
                 <ItemContainer.ContextFlyout>
                     <MenuFlyout>
                         <MenuFlyoutItem Click="Edit_Click" Tag="{x:Bind}" Text="{h:Tr Text=Edit}">
@@ -67,12 +67,12 @@
                 </ItemContainer.ContextFlyout>
 
                 <Grid
-                    MinHeight="128"
-                    Padding="16,14"
+                    MinHeight="116"
+                    Padding="14,12"
                     Background="{ThemeResource NetchSurface}"
                     BorderBrush="{ThemeResource NetchStroke}"
                     BorderThickness="1"
-                    CornerRadius="18"
+                    CornerRadius="10"
                     RowSpacing="4">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -219,7 +219,7 @@
                         Margin="-12,-10"
                         BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
                         BorderThickness="1.5"
-                        CornerRadius="12"
+                        CornerRadius="8"
                         IsHitTestVisible="False"
                         Visibility="{x:Bind IsActive, Mode=OneWay}" />
                 </Grid>
@@ -257,11 +257,11 @@
 
             <Border
                 Grid.Row="1"
-                Padding="22,20"
+                Padding="18,16"
                 Background="{ThemeResource NetchSurface}"
                 BorderBrush="{ThemeResource NetchStroke}"
                 BorderThickness="1"
-                CornerRadius="18">
+                CornerRadius="10">
                 <Grid ColumnSpacing="22">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="196" />
@@ -426,7 +426,7 @@
                     Height="71"
                     HorizontalAlignment="Center"
                     Background="{ThemeResource NetchUpdateFill}"
-                    CornerRadius="18">
+                    CornerRadius="10">
                     <FontIcon
                         FontSize="28"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"

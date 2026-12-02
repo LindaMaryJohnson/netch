@@ -63,7 +63,7 @@ public sealed partial class SettingsPage : Page
         };
         _categories.SelectedIndex = 0;
 
-        var heading = Stack(Text(T("Settings", "设置"), 24, true), _settingsError);
+        var heading = Stack(Header(T("Settings", "设置")), _settingsError);
         heading.Spacing = 0;
         Content = Ui.Page(Body(heading, TwoColumns(_categories, _pane, new GridLength(165))));
     }
