@@ -11,39 +11,37 @@
 
     <Grid x:Name="RootGrid" Background="{ThemeResource NetchPageBackground}">
         <Grid.Resources>
-            <!--  侧栏分组标签：小字号 + 字距，像面板丝印  -->
+            <!--  分组标签：小字号 + 字距，像面板丝印  -->
             <Style x:Key="GaugeNavGroup" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="10" />
                 <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="CharacterSpacing" Value="120" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
-                <Setter Property="Margin" Value="12,6,0,6" />
+                <Setter Property="Margin" Value="10,14,0,6" />
             </Style>
 
-            <!--  侧栏项：选中不是整块反色，而是铜色底的药丸 + 左侧 3px 记号  -->
+            <!--  导航项：34 高、8 圆角；选中是白底药丸 + 蓝字蓝图标  -->
             <Style x:Key="GaugeNavItem" TargetType="RadioButton">
-                <Setter Property="Height" Value="38" />
+                <Setter Property="Height" Value="34" />
+                <Setter Property="Margin" Value="0,0,0,1" />
                 <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="GroupName" Value="nav" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="RadioButton">
                             <Grid x:Name="Root" Background="Transparent">
-                                <Border x:Name="Fill" CornerRadius="8" />
                                 <Border
-                                    x:Name="Bar"
-                                    Width="3"
-                                    Height="16"
-                                    Margin="2,0,0,0"
-                                    HorizontalAlignment="Left"
-                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                                    CornerRadius="2"
-                                    Opacity="0" />
+                                    x:Name="Fill"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="1"
+                                    CornerRadius="8" />
                                 <ContentPresenter
                                     x:Name="Presenter"
-                                    Margin="14,0,10,0"
-                                    HorizontalAlignment="Left"
+                                    Margin="9,0"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="Center"
                                     Content="{TemplateBinding Content}"
                                     Foreground="{TemplateBinding Foreground}" />
@@ -57,21 +55,21 @@
                                         </VisualState>
                                         <VisualState x:Name="Pressed">
                                             <VisualState.Setters>
-                                                <Setter Target="Fill.Background" Value="{ThemeResource NetchSurfaceAlt}" />
+                                                <Setter Target="Fill.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Disabled">
                                             <VisualState.Setters>
-                                                <Setter Target="Root.Opacity" Value="0.45" />
+                                                <Setter Target="Root.Opacity" Value="0.4" />
                                             </VisualState.Setters>
                                         </VisualState>
                                     </VisualStateGroup>
                                     <VisualStateGroup x:Name="CheckStates">
                                         <VisualState x:Name="Checked">
                                             <VisualState.Setters>
-                                                <Setter Target="Fill.Background" Value="{ThemeResource NetchSelectedFill}" />
-                                                <Setter Target="Bar.Opacity" Value="1" />
-                                                <Setter Target="Presenter.Foreground" Value="{ThemeResource NetchOnSelectedText}" />
+                                                <Setter Target="Fill.Background" Value="{ThemeResource NetchSurface}" />
+                                                <Setter Target="Fill.BorderBrush" Value="{ThemeResource NetchStroke}" />
+                                                <Setter Target="Presenter.Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="Unchecked" />
@@ -83,6 +81,17 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+            <!--  导航项里的图标  -->
+            <Style x:Key="GaugeNavIcon" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Width" Value="16" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="GaugeNavText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
         </Grid.Resources>
 
         <Grid.RowDefinitions>
@@ -90,9 +99,10 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!--  标题栏  -->
         <StackPanel
             x:Name="AppTitleBar"
-            Padding="12,0,0,0"
+            Padding="14,0,0,0"
             Orientation="Horizontal"
             Spacing="8">
             <Image
@@ -102,106 +112,213 @@
                 Source="ms-appx:///Assets/Netch.png" />
             <TextBlock
                 VerticalAlignment="Center"
-                Style="{StaticResource CaptionTextBlockStyle}"
+                FontSize="12"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Text="Netch" />
-            <Border
-                Padding="5,1"
-                VerticalAlignment="Center"
-                Background="{ThemeResource NetchUpdateFill}"
-                BorderBrush="{ThemeResource NetchInfoStroke}"
-                BorderThickness="1"
-                CornerRadius="4">
-                <TextBlock
-                    FontSize="9.5"
-                    FontWeight="SemiBold"
-                    CharacterSpacing="90"
-                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                    Text="GAUGE" />
-            </Border>
         </StackPanel>
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="148" />
+                <ColumnDefinition Width="212" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Background="Transparent" BorderThickness="0">
-                <StackPanel
-                    x:Name="NavPanel"
-                    Padding="8,10,8,10"
-                    Spacing="1">
-                    <TextBlock Style="{StaticResource GaugeNavGroup}" Text="加速" />
+            <!--  侧栏  -->
+            <Border
+                Background="Transparent"
+                BorderBrush="{ThemeResource NetchStroke}"
+                BorderThickness="0,0,1,0">
+                <Grid x:Name="NavPanel" Padding="10,12,10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                    <RadioButton Tag="Overview" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <!--  品牌  -->
+                    <StackPanel
+                        Grid.Row="0"
+                        Margin="2,2,0,6"
+                        Orientation="Horizontal"
+                        Spacing="9">
+                        <Border
+                            Width="26"
+                            Height="26"
+                            Background="{ThemeResource TextFillColorPrimaryBrush}"
+                            CornerRadius="8">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                Foreground="{ThemeResource NetchSurface}"
+                                Text="N" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Text="Netch" />
+                            <TextBlock
+                                x:Name="VersionText"
+                                FontSize="10"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Text="2.0.0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock
+                        Grid.Row="1"
+                        Style="{StaticResource GaugeNavGroup}"
+                        Text="加速" />
+
+                    <RadioButton
+                        Grid.Row="2"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Overview">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE80F;" />
-                            <TextBlock Text="概览" />
+                            <FontIcon Glyph="&#xE80F;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="概览" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Scenes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <RadioButton
+                        Grid.Row="3"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Scenes">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xF0E2;" />
-                            <TextBlock Text="{h:Tr Text=Scenes}" />
+                            <FontIcon Glyph="&#xF0E2;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Scenes}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Nodes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <RadioButton
+                        Grid.Row="4"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Nodes">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon
+                                Grid.Column="0"
+                                Glyph="&#xE968;"
+                                Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource GaugeNavText}"
+                                Text="{h:Tr Text=Nodes}" />
+                            <TextBlock
+                                x:Name="NodeCountText"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontFamily="Cascadia Mono, Consolas"
+                                FontSize="10"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Text="" />
+                        </Grid>
+                    </RadioButton>
+
+                    <RadioButton
+                        Grid.Row="5"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Connections">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE968;" />
-                            <TextBlock Text="{h:Tr Text=Nodes}" />
+                            <FontIcon Glyph="&#xE839;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Connections}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Modes" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <TextBlock
+                        Grid.Row="6"
+                        Style="{StaticResource GaugeNavGroup}"
+                        Text="系统" />
+
+                    <RadioButton
+                        Grid.Row="7"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Modes">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE81E;" />
-                            <TextBlock Text="{h:Tr Text=Modes}" />
+                            <FontIcon Glyph="&#xE81E;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Modes}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Connections" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <RadioButton
+                        Grid.Row="8"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Downloads">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE839;" />
-                            <TextBlock Text="{h:Tr Text=Connections}" />
+                            <FontIcon Glyph="&#xE896;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Downloads}" />
+                            <InfoBadge
+                                x:Name="DownloadBadge"
+                                VerticalAlignment="Center"
+                                Visibility="Collapsed" />
                         </StackPanel>
                     </RadioButton>
 
-                    <Border Height="1" Margin="12,8" Background="{ThemeResource NetchStroke}" />
-                    <TextBlock Style="{StaticResource GaugeNavGroup}" Text="资源" />
-
-                    <RadioButton Tag="Downloads" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <RadioButton
+                        Grid.Row="9"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Logs">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE896;" />
-                            <TextBlock Text="{h:Tr Text=Downloads}" />
-                            <InfoBadge x:Name="DownloadBadge" Visibility="Collapsed" />
+                            <FontIcon Glyph="&#xE8FD;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Logs}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <RadioButton Tag="Logs" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
+                    <!--  底部：设置 + 内核状态  -->
+                    <RadioButton
+                        Grid.Row="11"
+                        Click="NavItem_Click"
+                        Style="{StaticResource GaugeNavItem}"
+                        Tag="Settings">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE8FD;" />
-                            <TextBlock Text="{h:Tr Text=Logs}" />
+                            <FontIcon Glyph="&#xE713;" Style="{StaticResource GaugeNavIcon}" />
+                            <TextBlock Style="{StaticResource GaugeNavText}" Text="{h:Tr Text=Settings}" />
                         </StackPanel>
                     </RadioButton>
 
-                    <Border Height="20" />
-
-                    <RadioButton Tag="About" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE946;" />
-                            <TextBlock Text="{h:Tr Text=About}" />
-                        </StackPanel>
-                    </RadioButton>
-
-                    <RadioButton Tag="Settings" Click="NavItem_Click" Style="{StaticResource GaugeNavItem}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="15" Glyph="&#xE713;" />
-                            <TextBlock Text="{h:Tr Text=Settings}" />
-                        </StackPanel>
-                    </RadioButton>
-                </StackPanel>
+                    <StackPanel
+                        Grid.Row="12"
+                        Margin="10,8,0,0"
+                        Orientation="Horizontal"
+                        Spacing="6">
+                        <Ellipse
+                            x:Name="CoreDot"
+                            Width="5"
+                            Height="5"
+                            VerticalAlignment="Center"
+                            Fill="{ThemeResource TextFillColorTertiaryBrush}" />
+                        <TextBlock
+                            x:Name="CoreText"
+                            VerticalAlignment="Center"
+                            FontSize="10.5"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            Text="内核未运行" />
+                    </StackPanel>
+                </Grid>
             </Border>
 
             <Frame

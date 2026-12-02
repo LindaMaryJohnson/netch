@@ -1,7 +1,9 @@
 using Microsoft.UI;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Netch.App.Pages;
 using Netch.App.Helpers;
 using Netch.Enums;
@@ -14,10 +16,10 @@ namespace Netch.App;
 
 public sealed partial class MainWindow : Window
 {
-    private const int DefaultWidth = 1080;
-    private const int DefaultHeight = 760;
-    private const int MinimumWidth = 800;
-    private const int MinimumHeight = 600;
+    private const int DefaultWidth = 1280;
+    private const int DefaultHeight = 840;
+    private const int MinimumWidth = 1020;
+    private const int MinimumHeight = 680;
 
     private static readonly Dictionary<string, Type> PageTypes = new()
     {
@@ -33,6 +35,7 @@ public sealed partial class MainWindow : Window
     };
 
     private readonly HWND _hwnd;
+    private readonly DispatcherQueueTimer _statusTimer;
     private double _minimumSizeScale;
     private object? _navigationParameter;
 
@@ -65,9 +68,41 @@ public sealed partial class MainWindow : Window
         first.IsChecked = true;
         ContentFrame.Navigate(PageTypes[(string)first.Tag]);
         Services.Downloads.Changed += UpdateDownloadBadge;
+
+        var version = typeof(MainWindow).Assembly.GetName().Version;
+        VersionText.Text = version is null ? "2.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+        NodeCountText.Text = Global.Settings.Server.Count.ToString();
+
+        _statusTimer = DispatcherQueue.CreateTimer();
+        _statusTimer.Interval = TimeSpan.FromSeconds(1);
+        _statusTimer.Tick += (_, _) => UpdateCoreStatus();
+        _statusTimer.Start();
+        UpdateCoreStatus();
+        Closed += (_, _) => _statusTimer.Stop();
     }
 
     private IEnumerable<RadioButton> NavItems() => NavPanel.Children.OfType<RadioButton>();
+
+    private void UpdateCoreStatus()
+    {
+        var running = Services.Session.Current.IsRunning;
+        CoreText.Text = running ? "内核 运行中" : "内核未运行";
+        CoreDot.Fill = ResourceBrush(running ? "SystemFillColorSuccessBrush" : "TextFillColorTertiaryBrush");
+    }
+
+    private static Brush ResourceBrush(string key)
+    {
+        try
+        {
+            if (Application.Current.Resources[key] is Brush brush)
+                return brush;
+        }
+        catch
+        {
+            // 键缺失时退回透明
+        }
+        return new SolidColorBrush(Colors.Transparent);
+    }
 
     private void UpdateDownloadBadge()
     {
