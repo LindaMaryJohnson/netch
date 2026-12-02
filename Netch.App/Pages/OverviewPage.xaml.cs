@@ -231,7 +231,7 @@ public sealed partial class OverviewPage : Page
             ? "未选择节点"
             : string.IsNullOrWhiteSpace(server.Remarks) ? server.Address : server.Remarks;
         NodeAddressText.Text = server == null ? "—" : $"{server.Address}:{server.Port}";
-        ProtoText.Text = server?.Type.ToString() ?? "—";
+        ProtoText.Text = server?.ConfigType.ToString() ?? "—";
 
         var modes = Session.ActiveScene is { } s ? SceneService.FindModes(s) : null;
         ModeBadgeText.Text = modes == null || modes.Count == 0
