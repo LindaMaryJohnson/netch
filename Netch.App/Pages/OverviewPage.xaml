@@ -12,81 +12,26 @@
             <Setter Property="Background" Value="{ThemeResource NetchSurface}" />
             <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="CornerRadius" Value="10" />
         </Style>
 
         <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontSize" Value="9.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="CharacterSpacing" Value="70" />
+            <Setter Property="CharacterSpacing" Value="150" />
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
         </Style>
 
         <Style x:Key="CardTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontSize" Value="12.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
 
-        <Style x:Key="CardSub" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="11.5" />
-            <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
-            <Setter Property="Margin" Value="0,2,0,0" />
-        </Style>
-
-        <!--  场景胶囊：整块可点，选中态由代码设 Background  -->
-        <Style x:Key="SceneChip" TargetType="Button">
-            <Setter Property="Height" Value="56" />
-            <Setter Property="Padding" Value="12,0" />
-            <Setter Property="CornerRadius" Value="12" />
-            <Setter Property="Background" Value="{ThemeResource NetchSurfaceAlt}" />
-            <Setter Property="BorderBrush" Value="{ThemeResource NetchStroke}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Grid>
-                            <Border
-                                x:Name="Fill"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding CornerRadius}" />
-                            <ContentPresenter
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Center"
-                                Content="{TemplateBinding Content}" />
-                            <VisualStateManager.VisualStateGroups>
-                                <VisualStateGroup x:Name="CommonStates">
-                                    <VisualState x:Name="Normal" />
-                                    <VisualState x:Name="PointerOver">
-                                        <VisualState.Setters>
-                                            <Setter Target="Fill.BorderBrush" Value="{ThemeResource NetchStrokeStrong}" />
-                                        </VisualState.Setters>
-                                    </VisualState>
-                                    <VisualState x:Name="Pressed">
-                                        <VisualState.Setters>
-                                            <Setter Target="Fill.Opacity" Value="0.8" />
-                                        </VisualState.Setters>
-                                    </VisualState>
-                                    <VisualState x:Name="Disabled" />
-                                </VisualStateGroup>
-                            </VisualStateManager.VisualStateGroups>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!--  连接行：去掉 ListViewItem 默认的内边距与选中色  -->
-        <Style x:Key="ConnItem" TargetType="ListViewItem">
-            <Setter Property="MinHeight" Value="40" />
+        <Style x:Key="Row" TargetType="ListViewItem">
+            <Setter Property="MinHeight" Value="36" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Margin" Value="0" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Background" Value="Transparent" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListViewItem">
@@ -100,7 +45,7 @@
                                     <VisualState x:Name="Normal" />
                                     <VisualState x:Name="PointerOver">
                                         <VisualState.Setters>
-                                            <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                            <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="Pressed" />
@@ -116,60 +61,80 @@
         </Style>
     </Page.Resources>
 
-    <Grid Padding="28,0,28,14" RowSpacing="12">
+    <Grid Padding="20,0,20,16" RowSpacing="12">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!--  ================= 页头 =================  -->
-        <Grid Grid.Row="0" Margin="0,22,0,2">
+        <!--  ============ 命令条 ============  -->
+        <Grid Grid.Row="0" Margin="0,18,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel VerticalAlignment="Bottom">
-                <TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Text="概览" />
+            <StackPanel VerticalAlignment="Center" Spacing="2">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock
+                        FontSize="17"
+                        FontWeight="SemiBold"
+                        CharacterSpacing="-10"
+                        Text="概览" />
+                    <Border
+                        x:Name="StatePill"
+                        Padding="7,1,8,2"
+                        VerticalAlignment="Center"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        CornerRadius="4">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <Ellipse
+                                x:Name="StateDot"
+                                Width="5"
+                                Height="5"
+                                VerticalAlignment="Center"
+                                Fill="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <TextBlock
+                                x:Name="StateText"
+                                FontSize="10.5"
+                                FontWeight="SemiBold"
+                                Text="未连接" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
                 <TextBlock
                     x:Name="ClockText"
-                    Margin="0,3,0,0"
-                    FontSize="12"
+                    FontSize="11"
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                     Text="—" />
             </StackPanel>
 
             <StackPanel
                 Grid.Column="1"
-                VerticalAlignment="Bottom"
+                VerticalAlignment="Center"
                 Orientation="Horizontal"
                 Spacing="8">
                 <Button
-                    Height="32"
-                    Padding="13,0"
+                    Height="30"
+                    Padding="12,0"
                     Click="Latency_Click"
-                    CornerRadius="8">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <FontIcon FontSize="14" Glyph="&#xE72C;" />
-                        <TextBlock FontSize="12.5" Text="测速" />
+                    CornerRadius="6">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon FontSize="13" Glyph="&#xE72C;" />
+                        <TextBlock FontSize="12" Text="测速" />
                     </StackPanel>
                 </Button>
                 <Button
                     x:Name="PowerButton"
-                    Height="32"
-                    Padding="13,0"
+                    Height="30"
+                    Padding="14,0"
                     Click="Power_Click"
-                    CornerRadius="8">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <FontIcon x:Name="PowerIcon" FontSize="14" Glyph="&#xE768;" />
+                    CornerRadius="6">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon x:Name="PowerIcon" FontSize="13" Glyph="&#xE768;" />
                         <TextBlock
                             x:Name="PowerText"
-                            FontSize="12.5"
+                            FontSize="12"
                             FontWeight="SemiBold"
                             Text="开始加速" />
                     </StackPanel>
@@ -177,246 +142,160 @@
             </StackPanel>
         </Grid>
 
-        <!--  ================= 链路卡 =================  -->
-        <Border
-            Grid.Row="1"
-            Padding="22,20"
-            Style="{StaticResource Card}">
-            <Grid ColumnSpacing="24">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.15*" />
-                    <ColumnDefinition Width="1*" />
-                    <ColumnDefinition Width="228" />
-                </Grid.ColumnDefinitions>
-
-                <!--  左：状态  -->
-                <StackPanel VerticalAlignment="Center">
-                    <Border
-                        x:Name="StatePill"
-                        Padding="9,2,10,3"
-                        HorizontalAlignment="Left"
-                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
-                        CornerRadius="999">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <Ellipse
-                                x:Name="StateDot"
-                                Width="6"
-                                Height="6"
-                                VerticalAlignment="Center"
-                                Fill="{ThemeResource TextFillColorTertiaryBrush}" />
-                            <TextBlock
-                                x:Name="StateText"
-                                FontSize="11.5"
-                                FontWeight="SemiBold"
-                                Text="未连接" />
-                        </StackPanel>
-                    </Border>
-
-                    <TextBlock
-                        x:Name="SceneNameText"
-                        Margin="0,10,0,4"
-                        FontSize="22"
-                        FontWeight="SemiBold"
-                        CharacterSpacing="-20"
-                        Text="未连接" />
-
-                    <TextBlock
-                        x:Name="SublineText"
-                        FontSize="13"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="选择一个场景开始" />
-
-                    <StackPanel
-                        Margin="0,12,0,0"
-                        Orientation="Horizontal"
-                        Spacing="14">
-                        <TextBlock
-                            x:Name="UptimeText"
-                            FontSize="11.5"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="已运行 —" />
-                        <TextBlock
-                            x:Name="TrafficText"
-                            FontSize="11.5"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="↑ —  ↓ —" />
-                    </StackPanel>
-                </StackPanel>
-
-                <!--  中：延迟  -->
-                <Grid Grid.Column="1" VerticalAlignment="Center">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Style="{StaticResource Label}" Text="实时延迟" />
-
-                    <StackPanel
-                        Grid.Row="1"
-                        Margin="0,2,0,0"
-                        Orientation="Horizontal"
-                        Spacing="5">
-                        <TextBlock
-                            x:Name="LatencyValue"
-                            FontFamily="Cascadia Mono"
-                            FontSize="40"
-                            FontWeight="SemiBold"
-                            CharacterSpacing="-45"
-                            Text="—" />
-                        <TextBlock
-                            Margin="0,0,0,7"
-                            VerticalAlignment="Bottom"
-                            FontSize="13"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="ms" />
-                        <StackPanel
-                            Margin="8,0,0,11"
-                            VerticalAlignment="Bottom"
-                            Orientation="Horizontal"
-                            Spacing="2">
-                            <Border
-                                x:Name="Bar1"
-                                Width="3"
-                                Height="4"
-                                Background="{ThemeResource TextFillColorTertiaryBrush}"
-                                CornerRadius="1" />
-                            <Border
-                                x:Name="Bar2"
-                                Width="3"
-                                Height="7"
-                                Background="{ThemeResource TextFillColorTertiaryBrush}"
-                                CornerRadius="1" />
-                            <Border
-                                x:Name="Bar3"
-                                Width="3"
-                                Height="11"
-                                Background="{ThemeResource TextFillColorTertiaryBrush}"
-                                CornerRadius="1" />
-                        </StackPanel>
-                    </StackPanel>
-
-                    <Grid
-                        x:Name="SparkHost"
-                        Grid.Row="2"
-                        Height="46"
-                        Margin="0,2,0,0">
-                        <Polyline
-                            x:Name="RateLine"
-                            Stroke="{ThemeResource TextFillColorTertiaryBrush}"
-                            StrokeLineJoin="Round"
-                            StrokeThickness="1.5" />
-                    </Grid>
-                </Grid>
-
-                <!--  右：速率与操作  -->
-                <StackPanel
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Spacing="8">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <TextBlock
-                            Width="10"
-                            VerticalAlignment="Center"
-                            FontSize="12"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="↑" />
-                        <TextBlock
-                            x:Name="UpRateText"
-                            FontFamily="Cascadia Mono"
-                            FontSize="19"
-                            FontWeight="SemiBold"
-                            CharacterSpacing="-30"
-                            Text="—" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="11"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="MB/s" />
-                    </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <TextBlock
-                            Width="10"
-                            VerticalAlignment="Center"
-                            FontSize="12"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="↓" />
-                        <TextBlock
-                            x:Name="DownRateText"
-                            FontFamily="Cascadia Mono"
-                            FontSize="19"
-                            FontWeight="SemiBold"
-                            CharacterSpacing="-30"
-                            Text="—" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="11"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="MB/s" />
-                    </StackPanel>
-
-                    <Button
-                        Height="30"
-                        Margin="0,4,0,0"
-                        HorizontalAlignment="Stretch"
-                        Click="Scenes_Click"
-                        CornerRadius="8">
-                        <TextBlock FontSize="12.5" Text="切换场景" />
-                    </Button>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!--  ================= 场景条 =================  -->
-        <Border
-            Grid.Row="2"
-            Padding="14,12"
-            Style="{StaticResource Card}">
-            <Grid ColumnSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <TextBlock
-                    Margin="4,0,6,0"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource Label}"
-                    Text="场景" />
-
-                <ScrollViewer
-                    Grid.Column="1"
-                    HorizontalScrollBarVisibility="Hidden"
-                    HorizontalScrollMode="Enabled"
-                    VerticalScrollBarVisibility="Disabled"
-                    VerticalScrollMode="Disabled">
-                    <StackPanel
-                        x:Name="SceneStrip"
-                        Orientation="Horizontal"
-                        Spacing="10" />
-                </ScrollViewer>
-
-                <HyperlinkButton
-                    Grid.Column="2"
-                    Padding="8,0"
-                    VerticalAlignment="Center"
-                    Click="Scenes_Click"
-                    Content="管理" />
-            </Grid>
-        </Border>
-
-        <!--  ================= 主体 =================  -->
-        <Grid Grid.Row="3" ColumnSpacing="12">
+        <!--  ============ 三栏 ============  -->
+        <Grid Grid.Row="1" ColumnSpacing="12">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="292" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="340" />
+                <ColumnDefinition Width="308" />
             </Grid.ColumnDefinitions>
 
-            <!--  实时连接  -->
-            <Border Style="{StaticResource Card}">
+            <!--   左：延迟环 + 场景   -->
+            <Grid RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Padding="18,16,18,18" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Style="{StaticResource Label}" Text="实时延迟" />
+                            <TextBlock
+                                x:Name="SceneNameText"
+                                MaxWidth="150"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                FontSize="11"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="—"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+
+                        <Grid
+                            Width="172"
+                            Height="172"
+                            Margin="0,10,0,2"
+                            HorizontalAlignment="Center">
+                            <Ellipse
+                                Margin="4"
+                                Stroke="{ThemeResource NetchStroke}"
+                                StrokeThickness="7" />
+                            <Path
+                                x:Name="RingPath"
+                                Stroke="{ThemeResource AccentFillColorDefaultBrush}"
+                                StrokeEndLineCap="Round"
+                                StrokeStartLineCap="Round"
+                                StrokeThickness="7" />
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="0">
+                                <TextBlock
+                                    x:Name="LatencyValue"
+                                    HorizontalAlignment="Center"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="46"
+                                    FontWeight="SemiBold"
+                                    CharacterSpacing="-50"
+                                    Text="—" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="10.5"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Text="毫秒" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                            <StackPanel Spacing="1">
+                                <TextBlock Style="{StaticResource Label}" Text="上行" />
+                                <TextBlock
+                                    x:Name="UpRateText"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="12"
+                                    Text="—" />
+                            </StackPanel>
+                            <Border Width="1" Background="{ThemeResource NetchStroke}" />
+                            <StackPanel Spacing="1">
+                                <TextBlock Style="{StaticResource Label}" Text="下行" />
+                                <TextBlock
+                                    x:Name="DownRateText"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="12"
+                                    Text="—" />
+                            </StackPanel>
+                            <Border Width="1" Background="{ThemeResource NetchStroke}" />
+                            <StackPanel Spacing="1">
+                                <TextBlock Style="{StaticResource Label}" Text="时长" />
+                                <TextBlock
+                                    x:Name="UptimeText"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="12"
+                                    Text="—" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Margin="18,12,18,6">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="场景" />
+                            <HyperlinkButton
+                                Padding="0"
+                                HorizontalAlignment="Right"
+                                Click="Scenes_Click"
+                                Content="编辑"
+                                FontSize="11" />
+                        </Grid>
+
+                        <ListView
+                            x:Name="SceneList"
+                            Grid.Row="1"
+                            IsItemClickEnabled="True"
+                            ItemClick="SceneList_ItemClick"
+                            ItemContainerStyle="{StaticResource Row}"
+                            SelectionMode="None">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="local:SceneRow">
+                                    <Grid Height="36" Padding="18,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse
+                                            Width="5"
+                                            Height="5"
+                                            Margin="0,0,9,0"
+                                            VerticalAlignment="Center"
+                                            Fill="{x:Bind Dot}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{x:Bind Ink}"
+                                            Text="{x:Bind Name}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!--   中：实时连接   -->
+            <Border Grid.Column="1" Style="{StaticResource Card}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -425,81 +304,73 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <Grid Margin="18,13,18,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource CardTitle}" Text="实时连接" />
-                            <TextBlock
-                                x:Name="ConnSubText"
-                                Style="{StaticResource CardSub}"
-                                Text="—" />
-                        </StackPanel>
+                    <Grid Margin="16,12,16,8">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="实时连接" />
                         <TextBlock
-                            Grid.Column="1"
+                            x:Name="ConnSubText"
+                            HorizontalAlignment="Right"
                             VerticalAlignment="Center"
-                            FontSize="11.5"
+                            FontFamily="Cascadia Mono"
+                            FontSize="10.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Text="按下行速率排序" />
+                            Text="—" />
                     </Grid>
 
                     <Border
                         Grid.Row="1"
                         BorderBrush="{ThemeResource NetchStroke}"
                         BorderThickness="0,0,0,1">
-                        <Grid Padding="18,0,18,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.5*" />
-                            <ColumnDefinition Width="1.2*" />
-                            <ColumnDefinition Width="88" />
-                            <ColumnDefinition Width="78" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource Label}" Text="进程" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Style="{StaticResource Label}"
-                            Text="目标" />
-                        <TextBlock
-                            Grid.Column="2"
-                            HorizontalAlignment="Right"
-                            Style="{StaticResource Label}"
-                            Text="下行" />
-                        <TextBlock
-                            Grid.Column="3"
-                            HorizontalAlignment="Right"
-                            Style="{StaticResource Label}"
-                            Text="延迟" />
+                        <Grid Padding="16,0,16,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.6*" />
+                                <ColumnDefinition Width="1.3*" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="64" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Label}" Text="进程" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Style="{StaticResource Label}"
+                                Text="目标" />
+                            <TextBlock
+                                Grid.Column="2"
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource Label}"
+                                Text="下行" />
+                            <TextBlock
+                                Grid.Column="3"
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource Label}"
+                                Text="延迟" />
                         </Grid>
                     </Border>
 
                     <ListView
                         x:Name="ConnList"
                         Grid.Row="2"
-                        ItemContainerStyle="{StaticResource ConnItem}"
+                        ItemContainerStyle="{StaticResource Row}"
                         ItemsSource="{x:Bind Conns}"
                         SelectionMode="None">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="local:ConnRow">
-                                <Grid Height="40" Padding="18,0">
+                                <Grid Height="36" Padding="16,0">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.5*" />
-                                        <ColumnDefinition Width="1.2*" />
-                                        <ColumnDefinition Width="88" />
-                                        <ColumnDefinition Width="78" />
+                                        <ColumnDefinition Width="1.6*" />
+                                        <ColumnDefinition Width="1.3*" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="64" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock
                                         VerticalAlignment="Center"
-                                        FontSize="12.5"
+                                        FontSize="12"
                                         Text="{x:Bind Process}"
                                         TextTrimming="CharacterEllipsis" />
                                     <TextBlock
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         FontFamily="Cascadia Mono"
-                                        FontSize="11.5"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        FontSize="10.5"
+                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="{x:Bind Target}"
                                         TextTrimming="CharacterEllipsis" />
                                     <TextBlock
@@ -507,14 +378,14 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         FontFamily="Cascadia Mono"
-                                        FontSize="12"
+                                        FontSize="11.5"
                                         Text="{x:Bind Speed}" />
                                     <TextBlock
                                         Grid.Column="3"
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         FontFamily="Cascadia Mono"
-                                        FontSize="12"
+                                        FontSize="11.5"
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Text="{x:Bind Latency}" />
                                 </Grid>
@@ -527,152 +398,179 @@
                         Grid.Row="2"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        FontSize="12"
+                        FontSize="11.5"
                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                        Text="还没有连接" />
+                        Text="启动加速后显示进程级连接" />
 
                     <Border
                         Grid.Row="3"
                         BorderBrush="{ThemeResource NetchStroke}"
                         BorderThickness="0,1,0,0">
-                        <Grid Padding="18,9">
+                        <Grid Padding="16,8">
                             <TextBlock
                                 x:Name="ConnFooterText"
-                                FontSize="11.5"
+                                VerticalAlignment="Center"
+                                FontSize="10.5"
                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                 Text="—" />
                             <HyperlinkButton
                                 HorizontalAlignment="Right"
                                 Click="Connections_Click"
-                                Content="查看全部"
-                                FontSize="11.5" />
+                                Content="全部"
+                                FontSize="11" />
                         </Grid>
                     </Border>
                 </Grid>
             </Border>
 
-            <!--  右栏  -->
-            <Grid Grid.Column="1" RowSpacing="12">
+            <!--   右：节点 + 走势   -->
+            <Grid Grid.Column="2" RowSpacing="12">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <Grid Margin="18,13,18,8">
-                            <TextBlock Style="{StaticResource CardTitle}" Text="诊断" />
-                            <HyperlinkButton
-                                Padding="0"
-                                HorizontalAlignment="Right"
-                                Click="Latency_Click"
-                                Content="重新测试"
-                                FontSize="11.5" />
-                        </Grid>
-
-                        <Grid Padding="18,0,18,12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="34" />
-                                <RowDefinition Height="34" />
-                                <RowDefinition Height="34" />
-                            </Grid.RowDefinitions>
-
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="延迟" />
-                            <TextBlock
-                                x:Name="DiagLatency"
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                FontFamily="Cascadia Mono"
-                                FontSize="12"
-                                Text="—" />
-
-                            <TextBlock
-                                Grid.Row="1"
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="NAT 类型" />
-                            <TextBlock
-                                x:Name="DiagNat"
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                FontFamily="Cascadia Mono"
-                                FontSize="12"
-                                Text="—" />
-
-                            <TextBlock
-                                Grid.Row="2"
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="活跃连接" />
-                            <TextBlock
-                                x:Name="DiagConn"
-                                Grid.Row="2"
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                FontFamily="Cascadia Mono"
-                                FontSize="12"
-                                Text="—" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
-                <Border Grid.Row="1" Style="{StaticResource Card}">
+                <Border Padding="18,16" Style="{StaticResource Card}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <Grid Margin="18,13,18,8">
-                            <TextBlock Style="{StaticResource CardTitle}" Text="全部场景" />
-                            <HyperlinkButton
-                                Padding="0"
-                                HorizontalAlignment="Right"
-                                Click="Scenes_Click"
-                                Content="编辑"
-                                FontSize="11.5" />
-                        </Grid>
+                        <TextBlock Style="{StaticResource Label}" Text="当前节点" />
 
-                        <ListView
-                            x:Name="SceneList"
+                        <StackPanel
                             Grid.Row="1"
-                            ItemContainerStyle="{StaticResource ConnItem}"
-                            SelectionMode="None">
-                            <ListView.ItemTemplate>
-                                <DataTemplate x:DataType="local:SceneRow">
-                                    <Grid Height="40" Padding="18,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <FontIcon
-                                            Margin="0,0,10,0"
-                                            VerticalAlignment="Center"
-                                            FontSize="14"
-                                            Glyph="{x:Bind Glyph}"
-                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            FontSize="12.5"
-                                            Text="{x:Bind Name}"
-                                            TextTrimming="CharacterEllipsis" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
+                            Margin="0,8,0,0"
+                            Spacing="4">
+                            <TextBlock
+                                x:Name="NodeNameText"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                CharacterSpacing="-10"
+                                Text="—"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                x:Name="NodeAddressText"
+                                FontFamily="Cascadia Mono"
+                                FontSize="10.5"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Text="—"
+                                TextTrimming="CharacterEllipsis" />
+                            <StackPanel
+                                Margin="0,4,0,0"
+                                Orientation="Horizontal"
+                                Spacing="5">
+                                <Border
+                                    Padding="6,1,7,2"
+                                    Background="{ThemeResource NetchSelectedFill}"
+                                    CornerRadius="4">
+                                    <TextBlock
+                                        x:Name="ProtoText"
+                                        FontSize="9.5"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                        Text="—" />
+                                </Border>
+                                <Border
+                                    Padding="6,1,7,2"
+                                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                    CornerRadius="4">
+                                    <TextBlock
+                                        x:Name="ModeBadgeText"
+                                        FontSize="9.5"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="—" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel
+                            Grid.Row="2"
+                            Margin="0,14,0,0"
+                            Spacing="0">
+                            <Grid Height="30">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Text="累计流量" />
+                                <TextBlock
+                                    x:Name="TotalText"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="11.5"
+                                    Text="—" />
+                            </Grid>
+                            <Grid Height="30">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Text="活跃连接" />
+                                <TextBlock
+                                    x:Name="ConnCountText"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="11.5"
+                                    Text="—" />
+                            </Grid>
+                            <Grid Height="30">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Text="NAT 类型" />
+                                <TextBlock
+                                    x:Name="NatText"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="11.5"
+                                    Text="—" />
+                            </Grid>
+                        </StackPanel>
+
+                        <Button
+                            Grid.Row="3"
+                            Height="30"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            Click="Nodes_Click"
+                            CornerRadius="6">
+                            <TextBlock FontSize="11.5" Text="更换节点" />
+                        </Button>
                     </Grid>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Padding="18,14"
+                    Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="延迟走势" />
+                        <Grid
+                            x:Name="SparkHost"
+                            Height="44"
+                            Margin="0,8,0,0">
+                            <Polyline
+                                x:Name="RateLine"
+                                Stroke="{ThemeResource AccentFillColorDefaultBrush}"
+                                StrokeLineJoin="Round"
+                                StrokeThickness="1.5" />
+                        </Grid>
+                        <TextBlock
+                            x:Name="SparkCaption"
+                            Margin="0,6,0,0"
+                            FontSize="10"
+                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                            Text="近 60 秒" />
+                    </StackPanel>
                 </Border>
             </Grid>
         </Grid>

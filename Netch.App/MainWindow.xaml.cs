@@ -85,9 +85,15 @@ public sealed partial class MainWindow : Window
 
     private void UpdateCoreStatus()
     {
-        var running = Services.Session.Current.IsRunning;
+        var session = Services.Session.Current;
+        var running = session.IsRunning;
         CoreText.Text = running ? "内核 运行中" : "内核未运行";
         CoreDot.Fill = ResourceBrush(running ? "SystemFillColorSuccessBrush" : "TextFillColorTertiaryBrush");
+
+        StatusRates.Text = running
+            ? $"↑ {Format.Rate(session.UploadBytesPerSecond)}   ↓ {Format.Rate(session.BytesPerSecond)}"
+            : string.Empty;
+        StatusLatency.Text = session.Latency is { } ms ? $"延迟 {ms} ms" : string.Empty;
     }
 
     private static Brush ResourceBrush(string key)

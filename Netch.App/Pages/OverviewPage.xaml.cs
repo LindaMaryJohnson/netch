@@ -12,7 +12,6 @@ using Netch.Models;
 using Netch.Services;
 using Netch.Utils;
 using Windows.Foundation;
-using Windows.UI;
 
 namespace Netch.App.Pages;
 
@@ -25,20 +24,24 @@ public sealed class ConnRow
     public string Latency { get; set; } = string.Empty;
 }
 
-/// <summary>「全部场景」列表的一行。</summary>
+/// <summary>「场景」列表的一行，颜色随是否选中变化。</summary>
 public sealed class SceneRow
 {
     public string Name { get; set; } = string.Empty;
-    public string Glyph { get; set; } = "\uF0E2";
+    public Brush Dot { get; set; } = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+    public Brush Ink { get; set; } = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
 }
 
 /// <summary>
-/// 概览页：链路卡（状态 / 延迟 / 速率 / 主按钮）+ 场景条 + 实时连接 + 诊断。
-/// 所有元素直接赋值刷新，不依赖绑定通知；1 秒一次。
+/// 概览页：三栏控制台——左「延迟环 + 场景」、中「实时连接」、右「节点 + 走势」。
+/// 所有元素直接赋值刷新，1 秒一次。
 /// </summary>
 public sealed partial class OverviewPage : Page
 {
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(1);
+    private const double RingSize = 172;
+    private const double RingThickness = 7;
+
     private readonly DispatcherQueueTimer _timer;
     private readonly List<Scene> _scenes = new();
 
@@ -69,19 +72,17 @@ public sealed partial class OverviewPage : Page
         if (SceneService.Scenes.Count != _scenes.Count)
             RebuildScenes();
 
-        RefreshHead();
+        RefreshState();
         RefreshConnections();
-        RefreshDiagnostics();
-        DrawRate();
+        RefreshNode();
+        DrawSpark();
     }
 
-    // ---------------- 页头与链路卡 ----------------
-    private void RefreshHead()
+    // ---------------- 状态与读数 ----------------
+    private void RefreshState()
     {
         var running = Session.IsRunning;
         var busy = Session.IsBusy;
-
-        ClockText.Text = "最近更新 " + DateTime.Now.ToString("HH:mm:ss") + " · " + (running ? "加速中" : "未连接");
 
         StateText.Text = running ? "加速中" : busy ? "切换中" : "未连接";
         if (running)
@@ -103,50 +104,33 @@ public sealed partial class OverviewPage : Page
             StateText.Foreground = Res("TextFillColorSecondaryBrush");
         }
 
-        SceneNameText.Text = Session.ActiveScene?.Name ?? "未选择场景";
-        SublineText.Text = Session.ActiveScene is { } scene
-            ? $"{ModeText(scene)} · {NodeText(scene)}"
-            : "在下方选一个场景，或按 1–5 快速切换";
+        ClockText.Text = $"最近更新 {DateTime.Now:HH:mm:ss} · 场景 {(Session.ActiveScene?.Name ?? "未选择")}";
+        SceneNameText.Text = Session.ActiveScene?.Name ?? "未选择";
 
-        UptimeText.Text = running ? "已运行 " + Format.Elapsed(Session.Elapsed) : "已运行 —";
-        TrafficText.Text = $"↑ {Format.Rate(Session.UploadBytesPerSecond)}   ↓ {Format.Rate(Session.BytesPerSecond)}";
+        UpRateText.Text = RateText(Session.UploadBytesPerSecond);
+        DownRateText.Text = RateText(Session.BytesPerSecond);
+        UptimeText.Text = running ? Format.Elapsed(Session.Elapsed) : "—";
 
-        UpRateText.Text = RateNumber(Session.UploadBytesPerSecond);
-        DownRateText.Text = RateNumber(Session.BytesPerSecond);
-
-        // 延迟
-        var ms = Session.Latency;
+        // 延迟：数字用墨色，环用质量色
         if (Session.LatencyTesting)
         {
             LatencyValue.Text = "…";
             LatencyValue.Foreground = Res("TextFillColorPrimaryBrush");
-            PaintBars(0, "TextFillColorTertiaryBrush");
+            RingPath.Data = null;
         }
-        else if (ms is { } value)
+        else if (Session.Latency is { } ms)
         {
-            LatencyValue.Text = value.ToString();
-            var quality = value < 80 ? "good" : value < 150 ? "warn" : "bad";
-            LatencyValue.Foreground = Res(quality switch
-            {
-                "good" => "SystemFillColorSuccessBrush",
-                "warn" => "SystemFillColorCautionBrush",
-                _ => "SystemFillColorCriticalBrush"
-            });
-            PaintBars(quality == "good" ? 3 : quality == "warn" ? 2 : 1, quality switch
-            {
-                "good" => "SystemFillColorSuccessBrush",
-                "warn" => "SystemFillColorCautionBrush",
-                _ => "SystemFillColorCriticalBrush"
-            });
+            LatencyValue.Text = ms.ToString();
+            LatencyValue.Foreground = Res("TextFillColorPrimaryBrush");
+            DrawRing(ms);
         }
         else
         {
             LatencyValue.Text = "—";
             LatencyValue.Foreground = Res("TextFillColorTertiaryBrush");
-            PaintBars(0, "TextFillColorTertiaryBrush");
+            RingPath.Data = null;
         }
 
-        // 主按钮
         PowerText.Text = running ? "停止加速" : busy ? "切换中" : "开始加速";
         PowerIcon.Glyph = running ? "\uE71A" : "\uE768";
         PowerButton.Style = (Style)Application.Current.Resources[
@@ -154,39 +138,62 @@ public sealed partial class OverviewPage : Page
         PowerButton.IsEnabled = !busy;
     }
 
-    private void PaintBars(int filled, string key)
+    /// <summary>把延迟映射成环的扫过角度：越低越满。</summary>
+    private void DrawRing(int ms)
     {
-        var brush = Res(key);
-        Bar1.Background = brush;
-        Bar2.Background = brush;
-        Bar3.Background = brush;
-        Bar1.Opacity = filled >= 1 ? 1 : 0.25;
-        Bar2.Opacity = filled >= 2 ? 1 : 0.25;
-        Bar3.Opacity = filled >= 3 ? 1 : 0.25;
+        var fraction = Math.Clamp(1 - Math.Min(ms, 300) / 300.0, 0.03, 1);
+        var radius = (RingSize - RingThickness) / 2;
+        var center = RingSize / 2;
+
+        var start = -90.0;
+        var sweep = 360 * fraction;
+        var end = start + sweep;
+
+        var figure = new PathFigure { StartPoint = OnCircle(center, radius, start), IsClosed = false };
+        figure.Segments.Add(new ArcSegment
+        {
+            Point = OnCircle(center, radius, end),
+            Size = new Size(radius, radius),
+            IsLargeArc = sweep > 180,
+            SweepDirection = SweepDirection.Clockwise
+        });
+
+        var geometry = new PathGeometry();
+        geometry.Figures.Add(figure);
+        RingPath.Data = geometry;
+
+        RingPath.Stroke = ms < 80
+            ? Res("SystemFillColorSuccessBrush")
+            : ms < 150 ? Res("SystemFillColorCautionBrush") : Res("SystemFillColorCriticalBrush");
     }
 
-    private static string ModeText(Scene scene)
+    private static Point OnCircle(double center, double radius, double degrees)
     {
-        var modes = SceneService.FindModes(scene);
-        return modes.Count == 0 ? "—" : Format.ModeTypesSummary(modes, longName: modes.Count == 1);
+        var rad = degrees * Math.PI / 180;
+        return new Point(center + radius * Math.Cos(rad), center + radius * Math.Sin(rad));
     }
 
-    private static string NodeText(Scene scene)
-    {
-        var server = SceneService.FindServer(scene);
-        if (server == null)
-            return "未选节点";
-        return string.IsNullOrWhiteSpace(server.Remarks) ? server.Address : server.Remarks;
-    }
-
-    private static string RateNumber(ulong bytesPerSecond)
+    private static string RateText(ulong bytesPerSecond)
     {
         var value = (double)bytesPerSecond;
         if (value < 1024)
-            return value.ToString("0");
+            return $"{value:0} B/s";
         if (value < 1024 * 1024)
-            return (value / 1024).ToString("0.0");
-        return (value / 1024 / 1024).ToString("0.0");
+            return $"{value / 1024:0.#} K/s";
+        return $"{value / 1024 / 1024:0.#} M/s";
+    }
+
+    private static string BytesText(ulong bytes)
+    {
+        string[] units = { "B", "KB", "MB", "GB", "TB" };
+        var value = (double)bytes;
+        var unit = 0;
+        while (value >= 1024 && unit < units.Length - 1)
+        {
+            value /= 1024;
+            unit++;
+        }
+        return $"{value:0.#} {units[unit]}";
     }
 
     // ---------------- 连接 ----------------
@@ -195,7 +202,7 @@ public sealed partial class OverviewPage : Page
         var active = ConnectionTrackerService.Instance.ActiveConnections;
         var rows = active
             .OrderByDescending(c => c.DownSpeedBps)
-            .Take(12)
+            .Take(14)
             .Select(c => new ConnRow
             {
                 Process = c.ProcessName,
@@ -210,20 +217,33 @@ public sealed partial class OverviewPage : Page
             Conns.Add(row);
 
         EmptyConnText.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        ConnSubText.Text = rows.Length == 0 ? "暂无活跃连接" : $"{active.Count} 条活跃 · 显示前 {rows.Length} 条";
-        ConnFooterText.Text = rows.Length == 0 ? "启动加速后这里会显示进程级连接" : $"共 {active.Count} 条，按下行速率排序";
-        DiagConn.Text = active.Count.ToString();
+        ConnSubText.Text = $"{active.Count} 条";
+        ConnFooterText.Text = rows.Length == 0 ? "暂无活跃连接" : $"显示前 {rows.Length} 条 · 按下行排序";
+        ConnCountText.Text = active.Count.ToString();
     }
 
-    private void RefreshDiagnostics()
+    // ---------------- 节点 ----------------
+    private void RefreshNode()
     {
-        DiagLatency.Text = Session.LatencyTesting
-            ? "…"
-            : Session.Latency is { } ms ? $"{ms} ms" : "—";
-        DiagNat.Text = Session.NatTesting ? "…" : Format.Nat(Session.NatResult);
+        var server = Session.ActiveScene is { } scene ? SceneService.FindServer(scene) : null;
+
+        NodeNameText.Text = server == null
+            ? "未选择节点"
+            : string.IsNullOrWhiteSpace(server.Remarks) ? server.Address : server.Remarks;
+        NodeAddressText.Text = server == null ? "—" : $"{server.Address}:{server.Port}";
+        ProtoText.Text = server?.Type.ToString() ?? "—";
+
+        var modes = Session.ActiveScene is { } s ? SceneService.FindModes(s) : null;
+        ModeBadgeText.Text = modes == null || modes.Count == 0
+            ? "—"
+            : Format.ModeTypesSummary(modes, longName: false);
+
+        TotalText.Text = BytesText(Session.TotalBytes);
+        NatText.Text = Session.NatTesting ? "…" : Format.Nat(Session.NatResult);
     }
 
-    private void DrawRate()
+    // ---------------- 走势 ----------------
+    private void DrawSpark()
     {
         var history = Session.RateHistory;
         var width = SparkHost.ActualWidth;
@@ -231,6 +251,7 @@ public sealed partial class OverviewPage : Page
         if (history.Count < 2 || width < 8 || height < 8)
         {
             RateLine.Points = new PointCollection();
+            SparkCaption.Text = "近 60 秒 · 等待数据";
             return;
         }
 
@@ -239,6 +260,7 @@ public sealed partial class OverviewPage : Page
         if (max <= 0)
         {
             RateLine.Points = new PointCollection();
+            SparkCaption.Text = "近 60 秒 · 无流量";
             return;
         }
 
@@ -252,77 +274,40 @@ public sealed partial class OverviewPage : Page
             points.Add(new Point(x, y));
         }
         RateLine.Points = points;
+        SparkCaption.Text = $"近 60 秒 · 峰值 {RateText((ulong)max)}";
     }
 
-    // ---------------- 场景条 ----------------
+    // ---------------- 场景 ----------------
     private void RebuildScenes()
     {
         _scenes.Clear();
         _scenes.AddRange(SceneService.Scenes);
 
-        SceneStrip.Children.Clear();
         SceneList.Items.Clear();
-
         foreach (var scene in _scenes)
         {
-            var name = new TextBlock
-            {
-                Text = scene.Name,
-                FontSize = 12.5,
-                FontWeight = FontWeights.SemiBold,
-                TextTrimming = TextTrimming.CharacterEllipsis
-            };
-            var sub = new TextBlock
-            {
-                Text = NodeText(scene),
-                FontSize = 11,
-                Margin = new Thickness(0, 1, 0, 0),
-                Foreground = Res("TextFillColorTertiaryBrush"),
-                TextTrimming = TextTrimming.CharacterEllipsis
-            };
-
-            var content = new StackPanel();
-            content.Children.Add(name);
-            content.Children.Add(sub);
-
-            var button = new Button
-            {
-                Tag = scene,
-                Content = content,
-                Style = (Style)Resources["SceneChip"],
-                MinWidth = 148,
-                MaxWidth = 220
-            };
-
-            var isActive = ReferenceEquals(scene, Session.ActiveScene);
-            if (isActive)
-            {
-                button.Background = Res("NetchSelectedFill");
-                button.BorderBrush = Res("AccentFillColorDefaultBrush");
-                name.Foreground = Res("AccentTextFillColorPrimaryBrush");
-            }
-
-            button.Click += SceneButton_Click;
-            SceneStrip.Children.Add(button);
-
+            var active = ReferenceEquals(scene, Session.ActiveScene);
             SceneList.Items.Add(new SceneRow
             {
                 Name = scene.Name,
-                Glyph = SceneIcon.ToGlyph(scene.Icon)
+                Dot = active ? Res("AccentFillColorDefaultBrush") : Res("TextFillColorTertiaryBrush"),
+                Ink = active ? Res("AccentTextFillColorPrimaryBrush") : Res("TextFillColorSecondaryBrush")
             });
         }
     }
 
-    // ---------------- 交互 ----------------
-    private async void SceneButton_Click(object sender, RoutedEventArgs e)
+    private async void SceneList_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (sender is Button { Tag: Scene scene })
-        {
-            await Session.ToggleAsync(scene);
-            RebuildScenes();
-        }
+        if (e.ClickedItem is not SceneRow row)
+            return;
+        var scene = _scenes.FirstOrDefault(s => s.Name == row.Name);
+        if (scene == null)
+            return;
+        await Session.ToggleAsync(scene);
+        RebuildScenes();
     }
 
+    // ---------------- 交互 ----------------
     private async void Power_Click(object sender, RoutedEventArgs e)
     {
         if (Session.IsRunning)
@@ -336,6 +321,8 @@ public sealed partial class OverviewPage : Page
     private async void Latency_Click(object sender, RoutedEventArgs e) => await Session.RetestLatencyAsync();
 
     private void Scenes_Click(object sender, RoutedEventArgs e) => App.MainWindow?.Navigate("Scenes");
+
+    private void Nodes_Click(object sender, RoutedEventArgs e) => App.MainWindow?.Navigate("Nodes");
 
     private void Connections_Click(object sender, RoutedEventArgs e) => App.MainWindow?.Navigate("Connections");
 
