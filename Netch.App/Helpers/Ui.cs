@@ -17,7 +17,7 @@ internal static class Ui
 
     public static T Resource<T>(string key) => (T)Application.Current.Resources[key];
 
-    public static TextBlock Text(string value, double size = 14, bool strong = false, bool secondary = false) => new()
+    public static TextBlock Text(string value, double size = 13, bool strong = false, bool secondary = false) => new()
     {
         Text = value, FontSize = size,
         FontWeight = strong ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal,
@@ -26,11 +26,11 @@ internal static class Ui
         TextTrimming = TextTrimming.CharacterEllipsis
     };
 
-    public static TextBlock Caption(string value) => Text(value, 13, secondary: true);
+    public static TextBlock Caption(string value) => Text(value, 11.5, secondary: true);
 
-    public static StackPanel Stack(params UIElement[] children) => Panel(Orientation.Vertical, 9, children);
+    public static StackPanel Stack(params UIElement[] children) => Panel(Orientation.Vertical, 8, children);
 
-    public static StackPanel Row(params UIElement[] children) => Panel(Orientation.Horizontal, 9, children);
+    public static StackPanel Row(params UIElement[] children) => Panel(Orientation.Horizontal, 8, children);
 
     private static StackPanel Panel(Orientation orientation, double spacing, UIElement[] children)
     {
@@ -40,7 +40,7 @@ internal static class Ui
         return panel;
     }
 
-    public static Border Card(UIElement child, double padding = 12) => new()
+    public static Border Card(UIElement child, double padding = 14) => new()
     {
         Child = child, Padding = new Thickness(padding),
         Style = Resource<Style>("NetchCard")
@@ -79,7 +79,7 @@ internal static class Ui
 
     public static Grid Body(params UIElement[] rows)
     {
-        var grid = new Grid { RowSpacing = 11 };
+        var grid = new Grid { RowSpacing = 10 };
         for (var i = 0; i < rows.Length; i++)
         {
             grid.RowDefinitions.Add(new RowDefinition { Height = i == rows.Length - 1 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
@@ -95,7 +95,22 @@ internal static class Ui
         Children = { body }
     };
 
-    public static Grid Header(string title, params UIElement[] actions) => Split(Text(title, 24, strong: true), Row(actions));
+    public static Grid Header(string title, params UIElement[] actions)
+    {
+        var grid = new Grid { RowSpacing = 10, Margin = new Thickness(0, 0, 0, 2) };
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.Children.Add(Split(Text(title, 17, strong: true), Row(actions)));
+        var rule = new Border
+        {
+            Height = 1,
+            Background = Resource<Brush>("NetchStroke"),
+            VerticalAlignment = VerticalAlignment.Bottom
+        };
+        Grid.SetRow(rule, 1);
+        grid.Children.Add(rule);
+        return grid;
+    }
 
     public static FontIcon GlyphIcon(string glyph, double size = 14, Brush? foreground = null)
     {
@@ -259,7 +274,7 @@ internal static class Ui
         return menu;
     }
 
-    public const double ScrollBarGutter = 16;
+    public const double ScrollBarGutter = 14;
 
     public static ScrollViewer Scroll(UIElement content, double rightGutter = ScrollBarGutter) => new()
     {
@@ -332,8 +347,8 @@ internal static class Ui
 
     public static ListViewItem CategoryHeading(string label) => new()
     {
-        Content = Caption(label), IsEnabled = false, MinHeight = 0, Height = 25,
-        Margin = new Thickness(0, 0, 0, 2.5)
+        Content = Caption(label), IsEnabled = false, MinHeight = 0, Height = 22,
+        Margin = new Thickness(0, 0, 0, 2)
     };
 
     private static bool _dialogOpen;
