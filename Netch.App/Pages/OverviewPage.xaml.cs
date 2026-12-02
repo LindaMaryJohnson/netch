@@ -126,7 +126,7 @@ public sealed partial class OverviewPage : Page
         {
             LatencyValue.Text = value.ToString();
             var quality = value < 80 ? "good" : value < 150 ? "warn" : "bad";
-            LatencyValue.Foreground = Brush(quality switch
+            LatencyValue.Foreground = Res(quality switch
             {
                 "good" => "SystemFillColorSuccessBrush",
                 "warn" => "SystemFillColorCautionBrush",
@@ -156,7 +156,7 @@ public sealed partial class OverviewPage : Page
 
     private void PaintBars(int filled, string key)
     {
-        var brush = Brush(key);
+        var brush = Res(key);
         Bar1.Background = brush;
         Bar2.Background = brush;
         Bar3.Background = brush;
@@ -351,6 +351,6 @@ public sealed partial class OverviewPage : Page
         {
             // 键缺失时退回透明，避免整页崩掉
         }
-        return new SolidColorBrush(Colors.Transparent);
+        return new SolidColorBrush(Microsoft.UI.Colors.Transparent);
     }
 }
